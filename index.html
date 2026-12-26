@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<!-- MORTADA ANIMATION SYSTEM v2 — living hero, content always visible, prefers-reduced-motion respected -->
+<html lang="ar" dir="rtl" data-mz-theme="wave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 34 — مختبر الهيدرولوجيا وهندسة الموارد المائية | Hydrology &amp; Water Resources Engineering Lab</title>
+<link rel="canonical" href="https://murtaza-omr.github.io/lab-hydrology-water-resources/">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-hydrology-water-resources/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LAB 34 — Hydrology &amp; Water Resources Engineering Lab">
+<meta property="og:description" content="Interactive bilingual university lab: IDF and Rational method, SCS curve-number runoff, unit-hydrograph convolution, Muskingum routing, Gumbel flood frequency, Theis and Dupuit groundwater, Rippl reservoir storage. Developer Mortada.">
+<meta name="theme-color" content="#050914">
+<meta name="author" content="Developer Mortada / المطور مرتضى">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ef4444'/%3E%3Ccircle cx='36' cy='44' r='9' fill='white'/%3E%3Ccircle cx='64' cy='44' r='9' fill='white'/%3E%3Ccircle cx='36' cy='46' r='4' fill='%23111827'/%3E%3Ccircle cx='64' cy='46' r='4' fill='%23111827'/%3E%3C/svg%3E">
+<meta name="description" content="LAB 34 bilingual hydrology and water-resources lab: IDF/Rational/Kirpich, SCS-CN runoff with AMC, unit-hydrograph convolution, Muskingum routing, Weibull/Gumbel flood frequency, Theis drawdown and Dupuit flow, Rippl sequent-peak reservoir storage. Educational only. Developer Mortada.">
+<style>
+:root{--bg:#050914;--bg2:#0a1226;--card:rgba(16,28,54,.72);--card2:rgba(20,36,68,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--cy:#7dd3fc;--vi:#c084fc;--amber:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(192,132,252,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:1}
+a{color:var(--cy)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+#scrollProg{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));z-index:70}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 4px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.86rem;color:var(--cy)}.brand small{display:block;color:var(--mut);letter-spacing:0;font-weight:600}
+.langbtns{display:flex;gap:8px}
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(120deg,rgba(52,211,153,.25),rgba(125,211,252,.25),rgba(192,132,252,.28),rgba(52,211,153,.25));background-size:220% 100%;color:var(--txt);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;animation:flow 7s linear infinite;transition:transform .18s,box-shadow .18s;min-height:44px}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(125,211,252,.28)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--em)}
+@keyframes flow{to{background-position:220% 0}}
+.hero{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,15,34,.78);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 42px rgba(125,211,252,.14)}
+.hero::before{content:"";position:absolute;inset:0;padding:2px;border-radius:24px;background:conic-gradient(from var(--ang,0deg),var(--em),var(--cy),var(--vi),var(--em));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 9s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spinang{to{--ang:360deg}}
+#heroCanvas{display:block;width:100%;height:300px}
+.heroTxt{padding:6px 22px 22px;text-align:center}
+h1{margin:4px 0 6px;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.25;background:linear-gradient(100deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.35))}
+.sub{color:var(--mut);max-width:900px;margin:0 auto}.credit{font-weight:800;color:var(--em);margin-top:10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.toc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,28,54,.7);font-size:.9rem;font-weight:700}
+nav.toc a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+section.card,.dash{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before,.dash::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;animation:flow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.2rem,3.4vw,1.6rem);display:flex;align-items:center;gap:10px}
+h2 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(125,211,252,.14);border:1px solid var(--line)}
+h2 svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+.desc{color:var(--mut);margin:4px 0 10px}
+.eq{direction:ltr;text-align:start;font-family:Georgia,"Times New Roman",serif;background:rgba(5,10,24,.65);border:1px dashed rgba(125,211,252,.4);border-radius:12px;padding:9px 12px;margin:10px 0;color:#d9f6ff;overflow-x:auto;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-weight:700;font-size:.92rem}.field .unit{color:var(--mut);font-weight:600;font-size:.82rem}
+input,select,textarea{min-width:0;background:rgba(5,10,24,.82);color:var(--txt);border:1.5px solid #7dd3fc;border-radius:10px;padding:9px 11px;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{border-color:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.3);background:rgba(80,10,20,.55)}
+.kpi.flag{border-color:#fbbf24;box-shadow:0 0 0 2px rgba(251,191,36,.45)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0}
+.res{background:var(--card2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 13px}
+.res .k{color:var(--mut);font-size:.86rem;font-weight:700}
+.res .v{font-size:1.2rem;font-weight:800;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.res .u,.kpi .u{color:var(--mut);font-size:.82rem;font-weight:700}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:9px 13px;margin:10px 0}
+.warn:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{color:var(--mut);font-size:.92rem;border-inline-start:3px solid var(--vi);padding-inline-start:11px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:235px;background:rgba(5,10,24,.55);border:1px solid rgba(125,211,252,.2);border-radius:14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:2.1s}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.32)}}
+.kpi .k{color:var(--mut);font-size:.82rem;font-weight:800;min-height:2.4em}
+.kpi .v{font-size:1.26rem;font-weight:900;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi.changed{animation:kpiPop .65s ease}@keyframes kpiPop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.log{background:rgba(5,10,24,.6);border:1px solid rgba(125,211,252,.2);border-radius:14px;padding:10px 16px;max-height:170px;overflow:auto}
+.log li{margin:4px 0;color:var(--mut);font-size:.92rem}.log time{color:var(--cy);font-weight:700}
+.tblWrap{overflow-x:auto;border:1px solid rgba(125,211,252,.22);border-radius:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}caption{text-align:start;font-weight:700;color:var(--cy);padding:8px 10px}
+th,td{padding:7px 10px;border-bottom:1px solid rgba(125,211,252,.15);text-align:start;white-space:nowrap}
+th{color:var(--cy);background:rgba(10,20,44,.85)}
+textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);text-align:center}
+footer .big{color:var(--txt);font-weight:800}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:80;background:#0a1226;padding:10px 16px;border-radius:10px}.skip:focus{top:10px}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 30px rgba(239,68,68,.5);z-index:60;display:grid;place-items:center;padding:0;animation:none}
+#sabBtn:hover{transform:scale(1.07)}
+.eyes{display:flex;gap:11px}.eye{width:15px;height:19px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.pupil{width:7px;height:9px;background:#111827;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(92vw,390px);max-height:min(72vh,600px);display:none;flex-direction:column;background:rgba(8,15,34,.97);border:1px solid var(--line);border-radius:20px;z-index:61;box-shadow:0 22px 55px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex;animation:sabIn .3s ease}@keyframes sabIn{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,rgba(239,68,68,.35),rgba(192,132,252,.3));font-weight:900}
+#sabClose{padding:8px 14px;min-width:44px;border-radius:9px}
+#sabQuick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
+#sabQuick button{font-size:.82rem;padding:10px 12px;border-radius:999px}
+#sabMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(52,211,153,.24);border:1px solid rgba(52,211,153,.45)}
+.msg.bot{align-self:flex-start;background:rgba(125,211,252,.15);border:1px solid rgba(125,211,252,.35)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#sabForm input{flex:1}
+@media (max-width:560px){table{min-width:0}th,td{white-space:normal;word-break:break-word}.wrap{padding:10px 9px 90px}.brand{font-size:.76rem}#heroCanvas{height:230px}.heroTxt{padding:4px 12px 16px}section.card,.dash{padding:13px}.kpis{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}canvas.chart{height:205px}}
+footer a,.heroTxt a{display:inline-block;padding:10px 4px;min-height:44px}
+label:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (forced-colors:active){h1,.res .v,.kpi .v{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+
+.badge{display:inline-block;border:1px solid rgba(251,191,36,.65);background:rgba(251,191,36,.13);color:#fde68a;border-radius:999px;padding:4px 13px;font-weight:800;font-size:.86rem;margin:8px 0}
+.badge.real{border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.13);color:#a7f3d0}
+input[type=range]{accent-color:var(--em);min-height:44px;padding:0}
+.sliderRow{display:flex;align-items:center;gap:10px}.sliderRow output{font-weight:900;color:var(--cy);min-width:52px;text-align:center}
+
+select{min-height:44px}
+textarea.list{min-height:64px}
+.tblWrap td.hl{color:#fde68a;font-weight:800}
+</style>
+</head>
+<body>
+<div id="scrollProg" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<div class="wrap">
+<header class="topbar">
+ <div class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS<small data-ar="LAB 34 · الهيدرولوجيا وهندسة الموارد المائية" data-en="LAB 34 · Hydrology &amp; Water Resources Engineering">LAB 34 · الهيدرولوجيا وهندسة الموارد المائية</small></div>
+ <div class="langbtns" id="langGroup" role="group" aria-label="اللغة">
+  <button id="langAr" type="button" aria-pressed="true">العربية</button>
+  <button id="langEn" type="button" aria-pressed="false">English</button>
+ </div>
+</header>
+<div class="hero">
+ <canvas id="heroCanvas" aria-hidden="true"></canvas>
+ <div class="heroTxt">
+  <h1 data-ar="مختبر الهيدرولوجيا وهندسة الموارد المائية" data-en="Hydrology &amp; Water Resources Engineering Lab">مختبر الهيدرولوجيا وهندسة الموارد المائية</h1>
+  <p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: منحنى IDF وطريقة Rational وزمن تركيز Kirpich، جريان SCS Curve Number مع حالات AMC، التفاف هيدروغراف الوحدة مع فحص حفظ الحجم، توجيه Muskingum بفحص استقرار، تحليل تكرار فيضان Weibull/Gumbel، هبوط Theis وتدفق Dupuit للمياه الجوفية، وتخزين خزان Rippl بالذروة المتتابعة. الافتراضيات أمثلة تعليمية موسومة والنماذج وحدودها موثقة — تعليمي فقط، ليس تصميماً هيدرولوجياً ولا دراسة فيضان ولا سلامة سد." data-en="An interactive university lab with real calculations: IDF curve, Rational method and Kirpich time of concentration, SCS Curve Number runoff with AMC conditions, unit-hydrograph convolution with volume-conservation check, Muskingum routing with stability check, Weibull/Gumbel flood-frequency analysis, Theis drawdown and Dupuit groundwater flow, and Rippl sequent-peak reservoir storage. Defaults are labelled educational examples with documented model limits — educational only, not hydrologic design, a flood study or dam safety.">مختبر جامعي تفاعلي بحسابات حقيقية: منحنى IDF وطريقة Rational وزمن تركيز Kirpich، جريان SCS Curve Number مع حالات AMC، التفاف هيدروغراف الوحدة مع فحص حفظ الحجم، توجيه Muskingum بفحص استقرار، تحليل تكرار فيضان Weibull/Gumbel، هبوط Theis وتدفق Dupuit للمياه الجوفية، وتخزين خزان Rippl بالذروة المتتابعة. الافتراضيات أمثلة تعليمية موسومة والنماذج وحدودها موثقة — تعليمي فقط، ليس تصميماً هيدرولوجياً ولا دراسة فيضان ولا سلامة سد.</p>
+  <p class="credit"><span data-ar="المطور مرتضى" data-en="Developer Mortada">المطور مرتضى</span> / Developer: MURTAZA</p>
+  <p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+ </div>
+</div>
+<nav class="toc" id="tocNav" aria-label="الأقسام">
+ <a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+ <a href="#idf" data-ar="١ IDF وRational" data-en="1 IDF &amp; Rational">١ IDF وRational</a>
+ <a href="#scs" data-ar="٢ SCS-CN" data-en="2 SCS-CN">٢ SCS-CN</a>
+ <a href="#uh" data-ar="٣ هيدروغراف الوحدة" data-en="3 Unit hydrograph">٣ هيدروغراف الوحدة</a>
+ <a href="#musk" data-ar="٤ Muskingum" data-en="4 Muskingum">٤ Muskingum</a>
+ <a href="#flood" data-ar="٥ تكرار الفيضان" data-en="5 Flood frequency">٥ تكرار الفيضان</a>
+ <a href="#gw" data-ar="٦ المياه الجوفية" data-en="6 Groundwater">٦ المياه الجوفية</a>
+ <a href="#res" data-ar="٧ تخزين الخزان" data-en="7 Reservoir storage">٧ تخزين الخزان</a>
+ <a href="#refs" data-ar="المعادلات والحدود" data-en="Equations &amp; limits">المعادلات والحدود</a>
+</nav>
+<main id="main">
+<div class="dash" id="dashboard" role="region" aria-labelledby="dash-title">
+ <h2 id="dash-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2>
+ <p class="desc" data-ar="١٤ مؤشراً محسوباً لحظياً من مدخلات الأقسام السبعة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً. الافتراضيات أمثلة تعليمية موسومة." data-en="14 indicators computed live from the seven sections below — change any value and the dashboard and charts update instantly. Defaults are labelled educational examples.">١٤ مؤشراً محسوباً لحظياً من مدخلات الأقسام السبعة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً. الافتراضيات أمثلة تعليمية موسومة.</p>
+ <div class="kpis" id="kpis"></div>
+ <div class="btnRow">
+  <button id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+  <button id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+ </div>
+ <h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+ <ul class="log" id="eventLog" aria-live="polite"></ul>
+</div>
+<section class="card" id="idf" aria-labelledby="idf-title">
+<h2 id="idf-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9M8 20V5M12 20v-8M16 20V7M20 20v-11M2 20h20"/></svg></span><span data-ar="١ — منحنى IDF وطريقة Rational وزمن التركيز Kirpich" data-en="1 — IDF curve, Rational method &amp; Kirpich time of concentration">١ — منحنى IDF وطريقة Rational وزمن التركيز Kirpich</span></h2>
+<p class="desc" data-ar="شدة مطر من علاقة IDF تجريبية i=a/(t+b)^c بمعاملات يزوّدها المستخدم (الافتراضيات مثال تعليمي موسوم — ليست معاملات موقع حقيقي)، وذروة جريان Rational Q=C·i·A بوحدات صحيحة، وزمن تركيز Kirpich من طول المسار والميل. زر «استخدم tc» يضع مدة العاصفة مساوية لزمن التركيز كما تفترض الطريقة." data-en="Rainfall intensity from the empirical IDF relation i=a/(t+b)^c with user-supplied coefficients (defaults are a labelled educational example — not real site coefficients), Rational peak flow Q=C·i·A with correct units, and Kirpich time of concentration from flow length and slope. The “use tc” button sets storm duration equal to tc as the method assumes.">شدة مطر من علاقة IDF تجريبية i=a/(t+b)^c بمعاملات يزوّدها المستخدم (الافتراضيات مثال تعليمي موسوم — ليست معاملات موقع حقيقي)، وذروة جريان Rational Q=C·i·A بوحدات صحيحة، وزمن تركيز Kirpich من طول المسار والميل. زر «استخدم tc» يضع مدة العاصفة مساوية لزمن التركيز كما تفترض الطريقة.</p>
+<div class="eq" dir="ltr">i = a/(t+b)^c [mm/h, t in min] · Q = C·i·A/360 [m³/s; i mm/h, A ha] · tc = 0.0195·L^0.77·S^−0.385 [min; L m]</div>
+<div class="ctl"><div class="field"><label for="iA"><span data-ar="معامل IDF ‏a (مثال تعليمي)" data-en="IDF coefficient a (educational example)">معامل IDF ‏a (مثال تعليمي)</span> <span class="unit"></span></label><input id="iA" type="number" value="1200" step="any"></div><div class="field"><label for="iB"><span data-ar="معامل IDF ‏b (مثال تعليمي)" data-en="IDF coefficient b (educational example)">معامل IDF ‏b (مثال تعليمي)</span> <span class="unit">min</span></label><input id="iB" type="number" value="15" step="any"></div><div class="field"><label for="iC"><span data-ar="معامل IDF ‏c (مثال تعليمي)" data-en="IDF coefficient c (educational example)">معامل IDF ‏c (مثال تعليمي)</span> <span class="unit"></span></label><input id="iC" type="number" value="0.75" step="any"></div><div class="field"><label for="iDur"><span data-ar="مدة العاصفة t" data-en="Storm duration t">مدة العاصفة t</span> <span class="unit">min</span></label><input id="iDur" type="number" value="20" step="any"></div><div class="field"><label for="iRunC"><span data-ar="معامل الجريان C" data-en="Runoff coefficient C">معامل الجريان C</span> <span class="unit">0–1</span></label><input id="iRunC" type="number" value="0.65" step="any"></div><div class="field"><label for="iArea"><span data-ar="مساحة الحوض A" data-en="Catchment area A">مساحة الحوض A</span> <span class="unit">ha</span></label><input id="iArea" type="number" value="12" step="any"></div><div class="field"><label for="iLen"><span data-ar="طول أطول مسار جريان L" data-en="Longest flow path L">طول أطول مسار جريان L</span> <span class="unit">m</span></label><input id="iLen" type="number" value="850" step="any"></div><div class="field"><label for="iSlope"><span data-ar="ميل المسار S" data-en="Flow-path slope S">ميل المسار S</span> <span class="unit">m/m</span></label><input id="iSlope" type="number" value="0.012" step="any"></div></div><div class="btnRow"><button id="useTc" type="button" data-ar="استخدم tc كمدة عاصفة" data-en="Use tc as storm duration">استخدم tc كمدة عاصفة</button></div><div class="warn" id="iWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="زمن التركيز tc (Kirpich)" data-en="Time of concentration tc (Kirpich)">زمن التركيز tc (Kirpich)</div><div class="v" id="rTc">—</div><div class="u">min</div></div><div class="res"><div class="k" data-ar="شدة المطر i" data-en="Rainfall intensity i">شدة المطر i</div><div class="v" id="rInt">—</div><div class="u">mm/h</div></div><div class="res"><div class="k" data-ar="ذروة الجريان Q (Rational)" data-en="Peak flow Q (Rational)">ذروة الجريان Q (Rational)</div><div class="v" id="rQrat">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="عمق المطر خلال المدة" data-en="Rainfall depth over duration">عمق المطر خلال المدة</div><div class="v" id="rDepth">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="حجم مطر العاصفة على الحوض" data-en="Storm rainfall volume on catchment">حجم مطر العاصفة على الحوض</div><div class="v" id="rVolRat">—</div><div class="u">m³</div></div></div>
+<p class="note" data-ar="حدود النموذج: Rational يفترض مطراً منتظماً على حوض صغير بلا تخزين مؤثر وأن الذروة عند مدة=tc؛ لا يصلح للأحواض الكبيرة أو الفيضانات أو التصميم. معاملات IDF الافتراضية مثال موسوم فقط — استخدم معاملات محطة محلية موثقة لأي عمل حقيقي (خارج نطاق هذا المختبر التعليمي). Kirpich طُوّر لأحواض صغيرة ريفية؛ الميل S كسر m/m لا نسبة مئوية." data-en="Model limits: Rational assumes uniform rain over a small catchment with negligible storage and peak at duration=tc; not for large basins, flood studies or design. Default IDF coefficients are a labelled example only — real work needs documented local-station coefficients (outside this educational lab). Kirpich was developed for small rural basins; slope S is a fraction m/m, not percent.">حدود النموذج: Rational يفترض مطراً منتظماً على حوض صغير بلا تخزين مؤثر وأن الذروة عند مدة=tc؛ لا يصلح للأحواض الكبيرة أو الفيضانات أو التصميم. معاملات IDF الافتراضية مثال موسوم فقط — استخدم معاملات محطة محلية موثقة لأي عمل حقيقي (خارج نطاق هذا المختبر التعليمي). Kirpich طُوّر لأحواض صغيرة ريفية؛ الميل S كسر m/m لا نسبة مئوية.</p>
+<canvas class="chart" id="chartIdf"></canvas>
+</section>
+<section class="card" id="scs" aria-labelledby="scs-title">
+<h2 id="scs-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18c4-6 8-9 18-11M3 18h18M7 14l-2 4M12 11l-2 4M17 8l-2 4"/></svg></span><span data-ar="٢ — جريان SCS Curve Number وحالات رطوبة AMC" data-en="2 — SCS Curve Number runoff &amp; AMC conditions">٢ — جريان SCS Curve Number وحالات رطوبة AMC</span></h2>
+<p class="desc" data-ar="عمق الجريان المباشر من عمق مطر P ورقم منحنى CN: ‏S=25400/CN−254 mm وIa=λS (λ=0.2 تقليدياً، قابل للتعديل)، مع تحويل CN بين حالات الرطوبة السابقة AMC I/II/III بعلاقات NEH، وحجم الجريان على مساحة الحوض." data-en="Direct runoff depth from rainfall depth P and curve number CN: S=25400/CN−254 mm and Ia=λS (λ=0.2 conventionally, adjustable), CN conversion between antecedent moisture conditions AMC I/II/III by the NEH relations, and runoff volume over the catchment area.">عمق الجريان المباشر من عمق مطر P ورقم منحنى CN: ‏S=25400/CN−254 mm وIa=λS (λ=0.2 تقليدياً، قابل للتعديل)، مع تحويل CN بين حالات الرطوبة السابقة AMC I/II/III بعلاقات NEH، وحجم الجريان على مساحة الحوض.</p>
+<div class="eq" dir="ltr">S = 25400/CN − 254 [mm] · Ia = λS · Q = (P−Ia)²/(P−Ia+S) for P&gt;Ia, else 0 [mm]</div>
+<div class="ctl"><div class="field"><label for="cP"><span data-ar="عمق المطر P" data-en="Rainfall depth P">عمق المطر P</span> <span class="unit">mm</span></label><input id="cP" type="number" value="90" step="any"></div><div class="field"><label for="cCN"><span data-ar="رقم المنحنى CN (حالة AMC II)" data-en="Curve number CN (AMC II)">رقم المنحنى CN (حالة AMC II)</span> <span class="unit"></span></label><input id="cCN" type="number" value="78" step="any"></div><div class="field"><label for="cAMC"><span data-ar="حالة الرطوبة السابقة AMC" data-en="Antecedent moisture condition AMC">حالة الرطوبة السابقة AMC</span></label><select id="cAMC"><option value="1" data-ar="AMC I — جاف" data-en="AMC I — dry">AMC I — جاف</option><option value="2" selected data-ar="AMC II — متوسط" data-en="AMC II — average">AMC II — متوسط</option><option value="3" data-ar="AMC III — رطب" data-en="AMC III — wet">AMC III — رطب</option></select></div><div class="field"><label for="cLam"><span data-ar="نسبة الاستخلاص الأولي λ" data-en="Initial-abstraction ratio λ">نسبة الاستخلاص الأولي λ</span> <span class="unit"></span></label><input id="cLam" type="number" value="0.2" step="any"></div><div class="field"><label for="cArea"><span data-ar="مساحة الحوض" data-en="Catchment area">مساحة الحوض</span> <span class="unit">km²</span></label><input id="cArea" type="number" value="2.5" step="any"></div></div><div class="warn" id="cWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="CN الفعّال بعد AMC" data-en="Effective CN after AMC">CN الفعّال بعد AMC</div><div class="v" id="rCnEff">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="أقصى احتجاز S" data-en="Potential retention S">أقصى احتجاز S</div><div class="v" id="rS">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="الاستخلاص الأولي Ia" data-en="Initial abstraction Ia">الاستخلاص الأولي Ia</div><div class="v" id="rIa">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="عمق الجريان Q" data-en="Runoff depth Q">عمق الجريان Q</div><div class="v" id="rQdepth">—</div><div class="u">mm</div></div><div class="res"><div class="k" data-ar="حجم الجريان" data-en="Runoff volume">حجم الجريان</div><div class="v" id="rQvol">—</div><div class="u">m³</div></div><div class="res"><div class="k" data-ar="نسبة الجريان Q/P" data-en="Runoff ratio Q/P">نسبة الجريان Q/P</div><div class="v" id="rQcoef">—</div><div class="u"></div></div></div>
+<p class="note" data-ar="حدود النموذج: SCS-CN نموذج تجريبي لحدث واحد بلا توزيع زمني؛ CN يلخّص التربة والغطاء والرطوبة السابقة ولا يغني عن قياس. λ=0.2 قيمة تقليدية متنازع عليها (دراسات أحدث تقترح ~0.05) — جرّب الحساسية. لا ذروة تصريف هنا؛ العمق والحجم فقط. الافتراضيات مثال تعليمي موسوم. عند تغيير λ عن 0.2 يبقى S (من CN) ثابتاً كما هو — لا يُعاد ضبط S/CN لمعايرة λ الجديدة، فهي حساسية تعليمية فقط." data-en="Model limits: SCS-CN is an empirical single-event model with no time distribution; CN lumps soil, cover and antecedent moisture and does not replace measurement. λ=0.2 is the conventional, debated value (newer studies suggest ~0.05) — test sensitivity. No peak discharge here; depth and volume only. Defaults are a labelled educational example. When λ is changed from 0.2, S (from CN) is held constant — S/CN are not recalibrated for the new λ, so it is an educational sensitivity only.">حدود النموذج: SCS-CN نموذج تجريبي لحدث واحد بلا توزيع زمني؛ CN يلخّص التربة والغطاء والرطوبة السابقة ولا يغني عن قياس. λ=0.2 قيمة تقليدية متنازع عليها (دراسات أحدث تقترح ~0.05) — جرّب الحساسية. لا ذروة تصريف هنا؛ العمق والحجم فقط. الافتراضيات مثال تعليمي موسوم. عند تغيير λ عن 0.2 يبقى S (من CN) ثابتاً كما هو — لا يُعاد ضبط S/CN لمعايرة λ الجديدة، فهي حساسية تعليمية فقط.</p>
+<canvas class="chart" id="chartScs"></canvas>
+</section>
+<section class="card" id="uh" aria-labelledby="uh-title">
+<h2 id="uh-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19c3-9 5-13 8-13s5 6 10 6M3 19h18M6 19v-4M11 19V8M16 19v-6"/></svg></span><span data-ar="٣ — هيدروغراف الوحدة والالتفاف المنفصل (Convolution)" data-en="3 — Unit hydrograph &amp; discrete convolution">٣ — هيدروغراف الوحدة والالتفاف المنفصل (Convolution)</span></h2>
+<p class="desc" data-ar="إحداثيات هيدروغراف وحدة UH بوحدة m³/s لكل mm مطر فائض، ونبضات مطر فائض mm لكل خطوة Δt، فيُحسب الهيدروغراف المباشر بالالتفاف المنفصل Qn=Σ Um·P(n−m+1) مع فحص حفظ الحجم: حجم الخرج مقابل عمق المطر الفائض × المساحة، وعمق الوحدة الضمني من مجموع UH (يجب أن يقارب 1mm إن كانت UH متسقة مع المساحة)." data-en="Unit-hydrograph ordinates UH in m³/s per mm of excess rainfall and excess-rainfall pulses in mm per Δt step; the direct-runoff hydrograph follows by discrete convolution Qn=Σ Um·P(n−m+1), with a volume-conservation check: outflow volume versus excess depth × area, and the implied unit depth from ΣUH (should be ≈1mm if the UH is consistent with the area).">إحداثيات هيدروغراف وحدة UH بوحدة m³/s لكل mm مطر فائض، ونبضات مطر فائض mm لكل خطوة Δt، فيُحسب الهيدروغراف المباشر بالالتفاف المنفصل Qn=Σ Um·P(n−m+1) مع فحص حفظ الحجم: حجم الخرج مقابل عمق المطر الفائض × المساحة، وعمق الوحدة الضمني من مجموع UH (يجب أن يقارب 1mm إن كانت UH متسقة مع المساحة).</p>
+<div class="eq" dir="ltr">Qn = Σm Um·P(n−m+1) [m³/s] · V = ΣQ·Δt · unit depth = ΣU·Δt/A</div>
+<div class="ctl"><div class="field"><label for="uDt"><span data-ar="الخطوة الزمنية Δt" data-en="Time step Δt">الخطوة الزمنية Δt</span> <span class="unit">h</span></label><input id="uDt" type="number" value="1" step="any"></div><div class="field"><label for="uArea"><span data-ar="مساحة الحوض" data-en="Catchment area">مساحة الحوض</span> <span class="unit">km²</span></label><input id="uArea" type="number" value="41" step="any"></div><div class="field" style="grid-column:1/-1"><label for="uUh"><span data-ar="إحداثيات UH ‏(m³/s لكل mm) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية" data-en="UH ordinates (m³/s per mm) — comma-separated numbers, dot decimals">إحداثيات UH ‏(m³/s لكل mm) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية</span></label><textarea id="uUh" class="list" spellcheck="false">0, 0.8, 2.1, 3.4, 2.6, 1.5, 0.7, 0.25, 0.05</textarea></div><div class="field" style="grid-column:1/-1"><label for="uEx"><span data-ar="نبضات المطر الفائض (mm لكل Δt) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية" data-en="Excess-rainfall pulses (mm per Δt) — comma-separated numbers, dot decimals">نبضات المطر الفائض (mm لكل Δt) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية</span></label><textarea id="uEx" class="list" spellcheck="false">5, 12, 18, 8, 2</textarea></div></div><div class="warn" id="uWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="ذروة الهيدروغراف المباشر" data-en="Direct-runoff peak">ذروة الهيدروغراف المباشر</div><div class="v" id="rUhPeak">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="زمن الذروة" data-en="Time to peak">زمن الذروة</div><div class="v" id="rUhTtp">—</div><div class="u">h</div></div><div class="res"><div class="k" data-ar="حجم الخرج ΣQ·Δt" data-en="Outflow volume ΣQ·Δt">حجم الخرج ΣQ·Δt</div><div class="v" id="rUhVolOut">—</div><div class="u">m³</div></div><div class="res"><div class="k" data-ar="حجم المطر الفائض (عمق×مساحة)" data-en="Excess volume (depth×area)">حجم المطر الفائض (عمق×مساحة)</div><div class="v" id="rUhVolIn">—</div><div class="u">m³</div></div><div class="res"><div class="k" data-ar="نسبة الحجم خرج/دخل" data-en="Volume ratio out/in">نسبة الحجم خرج/دخل</div><div class="v" id="rUhRatio">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="عمق الوحدة الضمني من UH" data-en="Implied unit depth from UH">عمق الوحدة الضمني من UH</div><div class="v" id="rUhDepth">—</div><div class="u">mm</div></div></div>
+<p class="note" data-ar="حدود النموذج: نظرية UH خطية وثابتة زمنياً — تفترض تناسباً وتراكباً ومطراً منتظماً مكانياً، وتضعف مع العواصف الشديدة أو تغيّر الغطاء. الافتراضيات مثال تعليمي موسوم متسق تقريباً مع 41km². نسبة حجم بعيدة عن 1 تعني UH غير متسقة مع المساحة المدخلة، لا خطأ في الالتفاف." data-en="Model limits: UH theory is linear and time-invariant — proportionality, superposition and spatially uniform rain — and weakens for extreme storms or land-cover change. Defaults are a labelled educational example roughly consistent with 41km². A volume ratio far from 1 means the UH is inconsistent with the entered area, not a convolution error.">حدود النموذج: نظرية UH خطية وثابتة زمنياً — تفترض تناسباً وتراكباً ومطراً منتظماً مكانياً، وتضعف مع العواصف الشديدة أو تغيّر الغطاء. الافتراضيات مثال تعليمي موسوم متسق تقريباً مع 41km². نسبة حجم بعيدة عن 1 تعني UH غير متسقة مع المساحة المدخلة، لا خطأ في الالتفاف.</p>
+<canvas class="chart" id="chartUh"></canvas>
+</section>
+<section class="card" id="musk" aria-labelledby="musk-title">
+<h2 id="musk-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 4-10 9-10s5 7 9 7M3 17h18M3 21h18"/></svg></span><span data-ar="٤ — توجيه الفيضان بطريقة Muskingum" data-en="4 — Muskingum flood routing">٤ — توجيه الفيضان بطريقة Muskingum</span></h2>
+<p class="desc" data-ar="توجيه هيدروغراف داخل عبر مقطع نهر بمعاملَي K (زمن انتقال) وx (وزن الإسفين): معاملات C0/C1/C2 مجموعها 1 دائماً، مع فحص استقرار 2Kx≤Δt≤2K(1−x) وتحذير صريح عند مخالفته، والتوهين والتأخر المحسوبين من الهيدروغرافين فعلياً." data-en="Routing an inflow hydrograph through a river reach with parameters K (travel time) and x (wedge weighting): coefficients C0/C1/C2 always sum to 1, with the stability check 2Kx≤Δt≤2K(1−x) and an explicit warning when violated, plus attenuation and lag computed from the actual hydrographs.">توجيه هيدروغراف داخل عبر مقطع نهر بمعاملَي K (زمن انتقال) وx (وزن الإسفين): معاملات C0/C1/C2 مجموعها 1 دائماً، مع فحص استقرار 2Kx≤Δt≤2K(1−x) وتحذير صريح عند مخالفته، والتوهين والتأخر المحسوبين من الهيدروغرافين فعلياً.</p>
+<div class="eq" dir="ltr">O(n+1) = C0·I(n+1) + C1·I(n) + C2·O(n) · C0+C1+C2 = 1 · 2Kx ≤ Δt ≤ 2K(1−x) · O0 = I0</div>
+<div class="ctl"><div class="field"><label for="mK"><span data-ar="معامل Muskingum ‏K" data-en="Muskingum K">معامل Muskingum ‏K</span> <span class="unit">h</span></label><input id="mK" type="number" value="6" step="any"></div><div class="field"><label for="mX"><span data-ar="معامل الوزن x" data-en="Weighting factor x">معامل الوزن x</span> <span class="unit">0–0.5</span></label><input id="mX" type="number" value="0.2" step="any"></div><div class="field"><label for="mDt"><span data-ar="الخطوة الزمنية Δt" data-en="Time step Δt">الخطوة الزمنية Δt</span> <span class="unit">h</span></label><input id="mDt" type="number" value="3" step="any"></div><div class="field" style="grid-column:1/-1"><label for="mIn"><span data-ar="الهيدروغراف الداخل I ‏(m³/s) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية" data-en="Inflow hydrograph I (m³/s) — comma-separated numbers, dot decimals">الهيدروغراف الداخل I ‏(m³/s) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية</span></label><textarea id="mIn" class="list" spellcheck="false">10, 18, 35, 60, 85, 70, 45, 28, 18, 12, 10</textarea></div></div><div class="warn" id="mWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="المعامل C0" data-en="Coefficient C0">المعامل C0</div><div class="v" id="rC0">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="المعامل C1" data-en="Coefficient C1">المعامل C1</div><div class="v" id="rC1">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="المعامل C2" data-en="Coefficient C2">المعامل C2</div><div class="v" id="rC2">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="ذروة الداخل" data-en="Inflow peak">ذروة الداخل</div><div class="v" id="rMuskPeakIn">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="ذروة الخارج الموجَّه" data-en="Routed outflow peak">ذروة الخارج الموجَّه</div><div class="v" id="rMuskPeakOut">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="توهين الذروة" data-en="Peak attenuation">توهين الذروة</div><div class="v" id="rMuskAtt">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="تأخر الذروة" data-en="Peak lag">تأخر الذروة</div><div class="v" id="rMuskLag">—</div><div class="u">h</div></div></div>
+<p class="note" data-ar="حدود النموذج: Muskingum تخزين خطي بلا موجة ديناميكية ولا رجوع مائي ولا فيضان ضفاف؛ K وx ثابتان رغم تغيّرهما مع التصريف فعلياً. خارج نطاق الاستقرار (الحدود مشمولة: 2Kx≤Δt≤2K(1−x)) قد تظهر قيم سالبة أو تذبذب — يُحذَّر ولا تُخفى النتائج. الشرط الابتدائي O0=I0 (أول قيمة خارجة تساوي أول قيمة داخلة)، فذروة عند أول أو آخر قيمة قد تكون أثر شرط ابتدائي/اقتطاع لا توجيهاً حقيقياً. الافتراضيات مثال تعليمي موسوم." data-en="Model limits: Muskingum is linear storage with no dynamic wave, backwater or overbank flooding; K and x are held constant though they vary with discharge in reality. Outside the stability range (bounds inclusive: 2Kx≤Δt≤2K(1−x)), negative values or oscillation can appear — warned about, never hidden. Initial condition O0=I0 (first outflow equals first inflow), so a peak at the first or last ordinate may be an initial-condition/truncation artefact, not real routing. Defaults are a labelled educational example.">حدود النموذج: Muskingum تخزين خطي بلا موجة ديناميكية ولا رجوع مائي ولا فيضان ضفاف؛ K وx ثابتان رغم تغيّرهما مع التصريف فعلياً. خارج نطاق الاستقرار (الحدود مشمولة: 2Kx≤Δt≤2K(1−x)) قد تظهر قيم سالبة أو تذبذب — يُحذَّر ولا تُخفى النتائج. الشرط الابتدائي O0=I0 (أول قيمة خارجة تساوي أول قيمة داخلة)، فذروة عند أول أو آخر قيمة قد تكون أثر شرط ابتدائي/اقتطاع لا توجيهاً حقيقياً. الافتراضيات مثال تعليمي موسوم.</p>
+<canvas class="chart" id="chartMusk"></canvas>
+</section>
+<section class="card" id="flood" aria-labelledby="flood-title">
+<h2 id="flood-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V6M4 20h16M7 16l4-6 4 3 5-7M7 16h.01M11 10h.01M15 13h.01M20 6h.01"/></svg></span><span data-ar="٥ — تحليل تكرار الفيضان: Weibull وGumbel" data-en="5 — Flood frequency: Weibull plotting positions &amp; Gumbel fit">٥ — تحليل تكرار الفيضان: Weibull وGumbel</span></h2>
+<p class="desc" data-ar="سلسلة قمم سنوية قابلة للتحرير (الافتراضية اصطناعية موسومة) أو استيراد CSV صارم year,peak_flow: مواضع رسم Weibull ‏T=(n+1)/m، وملاءمة Gumbel بطريقة العزوم، ومستويات عودة T=2..500 سنة مع تحذير استقراء صريح عند تجاوز ضعف طول السجل. سنوات CSV أعداد صحيحة. تعليمي فقط." data-en="An editable annual-maxima series (defaults are labelled synthetic) or strict CSV import year,peak_flow: Weibull plotting positions T=(n+1)/m, a Gumbel fit by method of moments, and return levels for T=2..500 years with an explicit extrapolation warning beyond twice the record length. CSV years must be integers. Educational only.">سلسلة قمم سنوية قابلة للتحرير (الافتراضية اصطناعية موسومة) أو استيراد CSV صارم year,peak_flow: مواضع رسم Weibull ‏T=(n+1)/m، وملاءمة Gumbel بطريقة العزوم، ومستويات عودة T=2..500 سنة مع تحذير استقراء صريح عند تجاوز ضعف طول السجل. سنوات CSV أعداد صحيحة. تعليمي فقط.</p>
+<div class="eq" dir="ltr">T = (n+1)/m · α = s√6/π · u = x̄ − 0.5772α · xT = u − α·ln(−ln(1−1/T))</div>
+<div class="ctl"><div class="field" style="grid-column:1/-1"><label for="fSeries"><span data-ar="القمم السنوية (m³/s) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية، مثال اصطناعي موسوم" data-en="Annual maxima (m³/s) — comma-separated numbers, dot decimals, labelled synthetic example">القمم السنوية (m³/s) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية، مثال اصطناعي موسوم</span></label><textarea id="fSeries" class="list" spellcheck="false">142, 168, 121, 205, 187, 156, 232, 174, 139, 198, 161, 214, 128, 183, 245, 152, 176, 219, 147, 191</textarea></div><div class="field" style="grid-column:1/-1"><label for="fCsv"><span data-ar="أو الصق CSV صارم year,peak_flow فيحل محل السلسلة" data-en="Or paste strict CSV year,peak_flow to replace the series">أو الصق CSV صارم year,peak_flow فيحل محل السلسلة</span></label><textarea id="fCsv" class="" spellcheck="false"></textarea></div></div><div class="btnRow"><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:rgba(125,211,252,.15)"><span data-ar="استيراد ملف CSV" data-en="Import CSV file">استيراد ملف CSV</span><input id="fCsvFile" class="visually-hidden" type="file" accept=".csv,text/csv" aria-label="استيراد ملف CSV"></label><button id="fSample" type="button" data-ar="تنزيل CSV عيّنة (اصطناعية موسومة)" data-en="Download sample CSV (labelled synthetic)">تنزيل CSV عيّنة (اصطناعية موسومة)</button><button id="fClear" type="button" data-ar="مسح CSV والرجوع للافتراضي الموسوم" data-en="Clear CSV, back to labelled default">مسح CSV والرجوع للافتراضي الموسوم</button></div><div><span class="badge" id="fSource" role="status"></span></div><div class="warn" id="fWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="طول السجل n" data-en="Record length n">طول السجل n</div><div class="v" id="rFn">—</div><div class="u" data-ar="سنة" data-en="yr">سنة</div></div><div class="res"><div class="k" data-ar="متوسط القمم" data-en="Mean of maxima">متوسط القمم</div><div class="v" id="rFmean">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="الانحراف المعياري s" data-en="Standard deviation s">الانحراف المعياري s</div><div class="v" id="rFstd">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="معامل مقياس Gumbel ‏α" data-en="Gumbel scale α">معامل مقياس Gumbel ‏α</div><div class="v" id="rFalpha">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="معامل موقع Gumbel ‏u" data-en="Gumbel location u">معامل موقع Gumbel ‏u</div><div class="v" id="rFu">—</div><div class="u">m³/s</div></div><div class="res"><div class="k" data-ar="مستوى عودة 100 سنة Q100" data-en="100-year return level Q100">مستوى عودة 100 سنة Q100</div><div class="v" id="rFQ100">—</div><div class="u">m³/s</div></div></div><div class="tblWrap"><table id="fTable"></table></div>
+<p class="note" data-ar="حدود النموذج: Gumbel بعزوم بسيطة تعليمي — لا اختبار ملاءمة ولا فترات ثقة ولا لامحطة (تغيّر مناخ/غطاء) ولا قيم شاذة تاريخية. مستويات T أطول من ضعف السجل استقراء هش يُعلَّم في الجدول. ليس أساس تصميم منشآت أو سلامة فيضان." data-en="Model limits: method-of-moments Gumbel is educational — no goodness-of-fit test, confidence intervals, nonstationarity (climate/land-cover change) or historical outliers. Levels with T beyond twice the record are fragile extrapolation, flagged in the table. Not a basis for structure design or flood safety.">حدود النموذج: Gumbel بعزوم بسيطة تعليمي — لا اختبار ملاءمة ولا فترات ثقة ولا لامحطة (تغيّر مناخ/غطاء) ولا قيم شاذة تاريخية. مستويات T أطول من ضعف السجل استقراء هش يُعلَّم في الجدول. ليس أساس تصميم منشآت أو سلامة فيضان.</p>
+<canvas class="chart" id="chartFlood"></canvas>
+</section>
+<section class="card" id="gw" aria-labelledby="gw-title">
+<h2 id="gw-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 5 6 8 6 12a6 6 0 1 1-12 0c0-4 3-7 6-12zM3 21h18"/></svg></span><span data-ar="٦ — المياه الجوفية: هبوط Theis وتدفق Dupuit الشعاعي" data-en="6 — Groundwater: Theis drawdown &amp; Dupuit radial flow">٦ — المياه الجوفية: هبوط Theis وتدفق Dupuit الشعاعي</span></h2>
+<p class="desc" data-ar="هبوط منسوب عند مسافة r وزمن t من بئر ضخ بمعدل Q في خزان محصور: s=Q/(4πT)·W(u) بدالة بئر W(u)=E1(u) محسوبة بسلسلة/كسر متصل دقيقين، وتقريب Cooper–Jacob اللوغاريتمي موسوماً عند u&lt;0.01 فقط (يُحجب عند u≥0.01). وتدفق Dupuit المستقر لخزان غير محصور Q=πK(H²−hw²)/ln(R/rw) مع السعة النوعية Q/s." data-en="Drawdown at distance r and time t from a well pumping Q in a confined aquifer: s=Q/(4πT)·W(u) with the well function W(u)=E1(u) computed by accurate series/continued fraction, and the labelled Cooper–Jacob log approximation only when u&lt;0.01 (suppressed for u≥0.01). Plus Dupuit steady flow for an unconfined aquifer Q=πK(H²−hw²)/ln(R/rw) and specific capacity Q/s.">هبوط منسوب عند مسافة r وزمن t من بئر ضخ بمعدل Q في خزان محصور: s=Q/(4πT)·W(u) بدالة بئر W(u)=E1(u) محسوبة بسلسلة/كسر متصل دقيقين، وتقريب Cooper–Jacob اللوغاريتمي موسوماً عند u&lt;0.01 فقط (يُحجب عند u≥0.01). وتدفق Dupuit المستقر لخزان غير محصور Q=πK(H²−hw²)/ln(R/rw) مع السعة النوعية Q/s.</p>
+<div class="eq" dir="ltr">s = Q/(4πT)·W(u) · u = r²S/(4Tt) · Q = πK(H²−hw²)/ln(R/rw)</div>
+<div class="ctl"><div class="field"><label for="gQ"><span data-ar="معدل الضخ Q ‏(Theis)" data-en="Pumping rate Q (Theis)">معدل الضخ Q ‏(Theis)</span> <span class="unit">m³/d</span></label><input id="gQ" type="number" value="1200" step="any"></div><div class="field"><label for="gT"><span data-ar="الناقلية T" data-en="Transmissivity T">الناقلية T</span> <span class="unit">m²/d</span></label><input id="gT" type="number" value="450" step="any"></div><div class="field"><label for="gS"><span data-ar="معامل التخزين S" data-en="Storage coefficient S">معامل التخزين S</span> <span class="unit"></span></label><input id="gS" type="number" value="0.00012" step="any"></div><div class="field"><label for="gR"><span data-ar="المسافة من البئر r" data-en="Distance from well r">المسافة من البئر r</span> <span class="unit">m</span></label><input id="gR" type="number" value="30" step="any"></div><div class="field"><label for="gTtime"><span data-ar="زمن الضخ t" data-en="Pumping time t">زمن الضخ t</span> <span class="unit">d</span></label><input id="gTtime" type="number" value="1" step="any"></div><div class="field"><label for="gK"><span data-ar="النفاذية K ‏(Dupuit)" data-en="Hydraulic conductivity K (Dupuit)">النفاذية K ‏(Dupuit)</span> <span class="unit">m/d</span></label><input id="gK" type="number" value="18" step="any"></div><div class="field"><label for="gH"><span data-ar="السماكة المشبعة H" data-en="Saturated thickness H">السماكة المشبعة H</span> <span class="unit">m</span></label><input id="gH" type="number" value="28" step="any"></div><div class="field"><label for="gHw"><span data-ar="عمق الماء في البئر hw" data-en="Water depth in well hw">عمق الماء في البئر hw</span> <span class="unit">m</span></label><input id="gHw" type="number" value="22" step="any"></div><div class="field"><label for="gRad"><span data-ar="نصف قطر التأثير R" data-en="Radius of influence R">نصف قطر التأثير R</span> <span class="unit">m</span></label><input id="gRad" type="number" value="350" step="any"></div><div class="field"><label for="gRw"><span data-ar="نصف قطر البئر rw" data-en="Well radius rw">نصف قطر البئر rw</span> <span class="unit">m</span></label><input id="gRw" type="number" value="0.15" step="any"></div></div><div class="warn" id="gWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="المعامل u" data-en="Parameter u">المعامل u</div><div class="v" id="rU">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="دالة البئر W(u)" data-en="Well function W(u)">دالة البئر W(u)</div><div class="v" id="rWu">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="الهبوط s ‏(Theis)" data-en="Drawdown s (Theis)">الهبوط s ‏(Theis)</div><div class="v" id="rDraw">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="هبوط Cooper–Jacob (تقريب موسوم)" data-en="Cooper–Jacob drawdown (labelled approx.)">هبوط Cooper–Jacob (تقريب موسوم)</div><div class="v" id="rDrawCJ">—</div><div class="u">m</div></div><div class="res"><div class="k" data-ar="تصريف Dupuit المستقر" data-en="Dupuit steady discharge">تصريف Dupuit المستقر</div><div class="v" id="rDupQ">—</div><div class="u">m³/d</div></div><div class="res"><div class="k" data-ar="السعة النوعية Q/s_w" data-en="Specific capacity Q/s_w">السعة النوعية Q/s_w</div><div class="v" id="rSpecCap">—</div><div class="u">m³/d/m</div></div></div>
+<p class="note" data-ar="حدود النموذج: Theis يفترض خزاناً محصوراً متجانساً لا نهائي الامتداد وبئراً كامل الاختراق بلا حدود أو آبار مجاورة أو فقد بئر؛ Cooper–Jacob صالح تقريباً عند u&lt;0.01 فقط؛ عند u≥0.01 تُحجب قيمته (—) لا تُعرض. المسافة r لا تقل عن نصف قطر البئر rw (نقطة رصد داخل تجويف البئر غير فيزيائية). Dupuit يفترض تدفقاً شعاعياً مستقراً وR مفروضاً. الافتراضيات مثال تعليمي موسوم — ليست اختبار ضخ ولا تصميم بئر." data-en="Model limits: Theis assumes a homogeneous, infinite confined aquifer, fully penetrating well, no boundaries, neighbouring wells or well loss; Cooper–Jacob is only approximately valid for u&lt;0.01; for u≥0.01 its value is suppressed (—), not shown. Distance r must be at least the well radius rw (an observation point inside the well bore is unphysical). Dupuit assumes steady radial flow with an imposed R. Defaults are a labelled educational example — not a pumping test or well design.">حدود النموذج: Theis يفترض خزاناً محصوراً متجانساً لا نهائي الامتداد وبئراً كامل الاختراق بلا حدود أو آبار مجاورة أو فقد بئر؛ Cooper–Jacob صالح تقريباً عند u&lt;0.01 فقط؛ عند u≥0.01 تُحجب قيمته (—) لا تُعرض. المسافة r لا تقل عن نصف قطر البئر rw (نقطة رصد داخل تجويف البئر غير فيزيائية). Dupuit يفترض تدفقاً شعاعياً مستقراً وR مفروضاً. الافتراضيات مثال تعليمي موسوم — ليست اختبار ضخ ولا تصميم بئر.</p>
+<canvas class="chart" id="chartGw"></canvas>
+</section>
+<section class="card" id="res" aria-labelledby="res-title">
+<h2 id="res-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9h18M5 9v11M19 9v11M3 14c3-2 6 2 9 0s6 2 9 0M12 3v6"/></svg></span><span data-ar="٧ — تخزين الخزان: منحنى Rippl الكتلي والذروة المتتابعة" data-en="7 — Reservoir storage: Rippl mass curve &amp; sequent-peak">٧ — تخزين الخزان: منحنى Rippl الكتلي والذروة المتتابعة</span></h2>
+<p class="desc" data-ar="سلسلة وارد لكل فترة (افتراضية مثال تعليمي موسوم) أو CSV صارم period,inflow (فترات صحيحة متتالية بخطوة 1 بلا فجوات)، وطلب ثابت لكل فترة: التخزين المطلوب بخوارزمية الذروة المتتابعة K=max(0,K+D−I) مكررة دورياً حتى الاستقرار، ومنحنى كتلي تراكمي وارد مقابل طلب. إن تجاوز الطلب متوسط الوارد فلا تخزين منتهٍ يكفي على المدى الطويل ويُصرَّح بذلك." data-en="An inflow series per period (defaults a labelled educational example) or strict CSV period,inflow (consecutive integer periods, step 1, no gaps), with constant demand per period: required storage by the sequent-peak algorithm K=max(0,K+D−I) cycled until it stabilises, and a cumulative mass curve of inflow versus demand. If demand exceeds mean inflow, no finite storage suffices long-term — stated explicitly.">سلسلة وارد لكل فترة (افتراضية مثال تعليمي موسوم) أو CSV صارم period,inflow (فترات صحيحة متتالية بخطوة 1 بلا فجوات)، وطلب ثابت لكل فترة: التخزين المطلوب بخوارزمية الذروة المتتابعة K=max(0,K+D−I) مكررة دورياً حتى الاستقرار، ومنحنى كتلي تراكمي وارد مقابل طلب. إن تجاوز الطلب متوسط الوارد فلا تخزين منتهٍ يكفي على المدى الطويل ويُصرَّح بذلك.</p>
+<div class="eq" dir="ltr">K(t) = max(0, K(t−1) + D − I(t)) · required storage = max K (cycled to convergence)</div>
+<div class="ctl"><div class="field"><label for="vDem"><span data-ar="الطلب لكل فترة D" data-en="Demand per period D">الطلب لكل فترة D</span> <span class="unit">Mm³</span></label><input id="vDem" type="number" value="8" step="any"></div><div class="field" style="grid-column:1/-1"><label for="vIn"><span data-ar="الوارد لكل فترة (Mm³) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية، مثال تعليمي موسوم" data-en="Inflow per period (Mm³) — comma-separated numbers, dot decimals, labelled educational example">الوارد لكل فترة (Mm³) — أرقام مفصولة بفواصل، الكسور بنقطة عشرية، مثال تعليمي موسوم</span></label><textarea id="vIn" class="list" spellcheck="false">14, 16, 12, 9, 6, 4, 3, 3.5, 5, 8, 11, 13</textarea></div><div class="field" style="grid-column:1/-1"><label for="vCsv"><span data-ar="أو الصق CSV صارم period,inflow فيحل محل السلسلة" data-en="Or paste strict CSV period,inflow to replace the series">أو الصق CSV صارم period,inflow فيحل محل السلسلة</span></label><textarea id="vCsv" class="" spellcheck="false"></textarea></div></div><div class="btnRow"><label class="btn" style="display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:rgba(125,211,252,.15)"><span data-ar="استيراد ملف CSV" data-en="Import CSV file">استيراد ملف CSV</span><input id="vCsvFile" class="visually-hidden" type="file" accept=".csv,text/csv" aria-label="استيراد ملف CSV"></label><button id="vSample" type="button" data-ar="تنزيل CSV عيّنة (مثال موسوم)" data-en="Download sample CSV (labelled example)">تنزيل CSV عيّنة (مثال موسوم)</button><button id="vClear" type="button" data-ar="مسح CSV والرجوع للافتراضي الموسوم" data-en="Clear CSV, back to labelled default">مسح CSV والرجوع للافتراضي الموسوم</button></div><div><span class="badge" id="vSource" role="status"></span></div><div class="warn" id="vWarn" role="status" aria-live="polite"></div><div class="results"><div class="res"><div class="k" data-ar="متوسط الوارد" data-en="Mean inflow">متوسط الوارد</div><div class="v" id="rVmean">—</div><div class="u">Mm³</div></div><div class="res"><div class="k" data-ar="التخزين المطلوب (ذروة متتابعة)" data-en="Required storage (sequent-peak)">التخزين المطلوب (ذروة متتابعة)</div><div class="v" id="rVreq">—</div><div class="u">Mm³</div></div><div class="res"><div class="k" data-ar="نسبة الطلب/متوسط الوارد" data-en="Demand / mean inflow">نسبة الطلب/متوسط الوارد</div><div class="v" id="rVratio">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="أطول فترة عجز متصلة" data-en="Longest continuous deficit run">أطول فترة عجز متصلة</div><div class="v" id="rVdef">—</div><div class="u" data-ar="فترة" data-en="periods">فترة</div></div><div class="res"><div class="k" data-ar="فائض فوق الطلب في الدورة" data-en="Surplus above demand per cycle">فائض فوق الطلب في الدورة</div><div class="v" id="rVspill">—</div><div class="u">Mm³</div></div></div>
+<p class="note" data-ar="حدود النموذج: Rippl/الذروة المتتابعة حتمي على سجل واحد بلا تبخر أو تسرب أو تخزين ميت أو قواعد تشغيل أو موثوقية احتمالية؛ تكرار الدورة يفترض السجل ممثلاً دورياً. ليس تصميم سد أو سلامة خزان." data-en="Model limits: Rippl/sequent-peak is deterministic on one record — no evaporation, seepage, dead storage, operating rules or probabilistic reliability; cycling assumes the record repeats representatively. Not dam design or reservoir safety.">حدود النموذج: Rippl/الذروة المتتابعة حتمي على سجل واحد بلا تبخر أو تسرب أو تخزين ميت أو قواعد تشغيل أو موثوقية احتمالية؛ تكرار الدورة يفترض السجل ممثلاً دورياً. ليس تصميم سد أو سلامة خزان.</p>
+<canvas class="chart" id="chartRes"></canvas>
+</section>
+<section class="card" id="refs" aria-labelledby="refs-title">
+<h2 id="refs-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5zM9 8h6M9 12h6M9 16h4"/></svg></span><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<div class="eq" dir="ltr">Kirpich (1940) · SCS/NEH Curve Number · Sherman unit hydrograph (1932) · Muskingum (McCarthy, 1938) · Weibull (1939) · Gumbel (1941) · Theis (1935) · Dupuit (1863) · Rippl (1883) · Thomas &amp; Burden sequent-peak (1963)</div>
+<p class="desc" data-ar="مراجع تعليمية: Chow وMaidment وMays, Applied Hydrology (IDF وRational وKirpich وSCS-CN وهيدروغراف الوحدة وMuskingum وتكرار الفيضان)؛ USDA-NRCS National Engineering Handbook الجزء 630 (CN وAMC وλ)؛ Maidment (محرر), Handbook of Hydrology (Gumbel وWeibull)؛ Theis (1935) وCooper–Jacob (1946) وDupuit (1863) للمياه الجوفية؛ Rippl (1883) وThomas–Burden (1963) لتخزين الخزان. كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والافتراضيات والسلاسل الاصطناعية موسومة صراحة. تنبيه تعليمي: هذا المختبر للتعليم فقط — ليس تصميماً هيدرولوجياً ولا دراسة فيضان ولا سلامة سد أو بئر ولا مطابقة كود." data-en="Educational references: Chow, Maidment &amp; Mays, Applied Hydrology (IDF, Rational, Kirpich, SCS-CN, unit hydrograph, Muskingum, flood frequency); USDA-NRCS National Engineering Handbook Part 630 (CN, AMC, λ); Maidment (ed.), Handbook of Hydrology (Gumbel, Weibull); Theis (1935), Cooper–Jacob (1946) and Dupuit (1863) for groundwater; Rippl (1883) and Thomas–Burden (1963) for reservoir storage. Each section states its assumptions and limits beside its results, and defaults and synthetic series are explicitly labelled. Educational warning: this lab is for learning only — not hydrologic design, a flood study, dam or well safety, or code compliance.">مراجع تعليمية: Chow وMaidment وMays, Applied Hydrology (IDF وRational وKirpich وSCS-CN وهيدروغراف الوحدة وMuskingum وتكرار الفيضان)؛ USDA-NRCS National Engineering Handbook الجزء 630 (CN وAMC وλ)؛ Maidment (محرر), Handbook of Hydrology (Gumbel وWeibull)؛ Theis (1935) وCooper–Jacob (1946) وDupuit (1863) للمياه الجوفية؛ Rippl (1883) وThomas–Burden (1963) لتخزين الخزان. كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والافتراضيات والسلاسل الاصطناعية موسومة صراحة. تنبيه تعليمي: هذا المختبر للتعليم فقط — ليس تصميماً هيدرولوجياً ولا دراسة فيضان ولا سلامة سد أو بئر ولا مطابقة كود.</p>
+<p class="note" data-ar="طريقة الاستخدام: غيّر أي مدخل في الأقسام السبعة فتتحدث النتائج ولوحة التحكم والرسوم فوراً؛ القوائم تُحرَّر أرقاماً مفصولة بفواصل بتحقق صارم؛ CSV في قسمَي الفيضان والخزان (أسماء الترويسة متسامحة مع حالة الأحرف والمسافات وBOM، والسطور الفارغة الأخيرة تُحذف، وسطر تعليق اختياري واحد بصيغة وسم العيّنة بالضبط في أول سطر فقط؛ عدا ذلك صارم: بلا اقتباس أو أعمدة زائدة أو سطور فارغة داخلية أو قيم غير رقمية، سنوات صحيحة متزايدة تماماً وفترات صحيحة متتالية بخطوة 1) يحل محل السلسلة ويزيل وسم المثال، وأزرار العيّنة تنزّل CSV مثالاً موسوماً داخل الملف بسطر #، وزر المسح يرجع للسلسلة الافتراضية الموسومة؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية." data-en="How to use: change any input in the seven sections and results, dashboard and charts update instantly; lists are edited as strictly validated comma-separated numbers; CSV in the flood and reservoir sections (header names tolerant of case, spaces and BOM, trailing blank lines stripped, and one optional exact sample-label comment line as the first line only; otherwise strict: no quotes, extra columns, internal blank lines or non-numeric values, strictly increasing integer years and consecutive integer periods with step 1) replaces the series and removes the example label, the sample buttons download example CSV labelled in-file with a # line, and clear returns to the labelled default series; export JSON/CSV from the dashboard; ask Sabouna AI (the red ball) about any section or your current numbers.">طريقة الاستخدام: غيّر أي مدخل في الأقسام السبعة فتتحدث النتائج ولوحة التحكم والرسوم فوراً؛ القوائم تُحرَّر أرقاماً مفصولة بفواصل بتحقق صارم؛ CSV في قسمَي الفيضان والخزان (أسماء الترويسة متسامحة مع حالة الأحرف والمسافات وBOM، والسطور الفارغة الأخيرة تُحذف، وسطر تعليق اختياري واحد بصيغة وسم العيّنة بالضبط في أول سطر فقط؛ عدا ذلك صارم: بلا اقتباس أو أعمدة زائدة أو سطور فارغة داخلية أو قيم غير رقمية، سنوات صحيحة متزايدة تماماً وفترات صحيحة متتالية بخطوة 1) يحل محل السلسلة ويزيل وسم المثال، وأزرار العيّنة تنزّل CSV مثالاً موسوماً داخل الملف بسطر #، وزر المسح يرجع للسلسلة الافتراضية الموسومة؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية.</p>
+</section>
+
+</main>
+<footer>
+<p class="big"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 34</p>
+<p><span data-ar="للتواصل" data-en="Contact">للتواصل</span>: Instagram <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/lab-hydrology-water-resources/" data-ar="رابط المعاينة" data-en="Live preview">رابط المعاينة</a> · <a href="https://github.com/Murtaza-omr/lab-hydrology-water-resources" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+ <div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="Close">✕</button></div>
+ <div id="sabQuick"></div>
+ <div id="sabMsgs" aria-live="polite"></div>
+ <form id="sabForm"><input id="sabInput" maxlength="2000" autocomplete="off" aria-label="اسأل صابونة AI"><button type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+let sabStarted=false;
+const S={};
+const T={
+ ar:{invalid:"قيمة غير صالحة — راجع مدخلات القسم (قيم موجبة منتهية وعلاقات فيزيائية صحيحة).",ready:"المختبر جاهز — كل المؤشرات محسوبة من المدخلات الحالية (افتراضيات تعليمية موسومة).",changed:"حُدّثت الحسابات",exported:"صُدّر الملف",lang:"بُدّلت اللغة إلى العربية",csvOk:"قُبل CSV وأصبح مصدر السلسلة (زال وسم المثال)",csvBad:"رُفض CSV: ",ask:"اسأل صابونة عن المختبر…",thinking:"صابونة تفكر…",unavail:"خدمة صابونة العامة غير متاحة الآن — اسألني عن أقسام المختبر وأرقامك الحالية وسأجيب محلياً.",overflow:"فيض/انهيار عددي — المدخلات متطرفة فأعطت نتيجة غير منتهية؛ مُسحت نتائج القسم. قلّل القيم المتطرفة.",hello:"أهلاً! أنا صابونة AI. اسألني عن IDF وRational أو SCS-CN أو هيدروغراف الوحدة أو Muskingum أو تكرار الفيضان وGumbel أو Theis وDupuit أو تخزين Rippl، أو عن أرقامك الحالية في اللوحة."},
+ en:{invalid:"Invalid value — check the section inputs (positive finite values and valid physical relations).",ready:"Lab ready — every indicator is computed from the current inputs (labelled educational defaults).",changed:"Calculations updated",exported:"File exported",lang:"Language switched to English",csvOk:"CSV accepted as the series source (example label removed)",csvBad:"CSV rejected: ",ask:"Ask Sabouna about the lab…",thinking:"Sabouna is thinking…",unavail:"The general Sabouna service is unavailable right now — ask me about the lab sections or your current numbers and I will answer locally.",overflow:"Numerical overflow/underflow — extreme inputs produced a non-finite result; section results cleared. Reduce the extreme values.",hello:"Hi! I am Sabouna AI. Ask me about IDF and Rational, SCS-CN, the unit hydrograph, Muskingum, flood frequency and Gumbel, Theis and Dupuit, or Rippl storage, or about your current dashboard numbers."}
+};
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(Math.abs(x)>=1e15)return x.toExponential(3);if(d!==undefined&&Math.abs(x)<10000){if(x!==0&&Math.abs(x)<Math.pow(10,-d)/2)return x.toExponential(2);const t=x.toFixed(d);return parseFloat(t)===0?"0."+"0".repeat(d):t}if(Math.abs(x)>=10000)return x.toLocaleString("en-US",{maximumFractionDigits:0});if(Math.abs(x)>=100)return x.toFixed(1);if(Math.abs(x)>=1)return x.toFixed(2);if(x!==0&&Math.abs(x)<0.0005)return x.toExponential(2);return x.toFixed(3)}
+function pct(x,d){if(x===null||x===undefined||!isFinite(x))return "—";d=d===undefined?1:d;const v=100*x;if(!isFinite(v))return "—";const dd=(v>99.9&&v<100)||(v<0.1&&v>0)?3:d;const t=v.toFixed(dd);return (parseFloat(t)===0?"0."+"0".repeat(dd):t)+"%"}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function set(id,txt){const e=$(id);if(e)e.textContent=txt}
+function log(msg){const li=document.createElement("li");const t=document.createElement("time");t.textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB");li.append(t,document.createTextNode(" "+msg));const ul=$("eventLog");ul.prepend(li);while(ul.children.length>30)ul.lastChild.remove()}
+function tx(ar,en){return lang==="ar"?ar:en}
+function warn(id,msg){$(id).textContent=msg||""}
+function clear(ids){ids.forEach(i=>set(i,"—"))}
+function allFin(vals){return vals.every(v=>v===null||v===undefined||(typeof v==="number"&&isFinite(v)))}
+function badField(list){let bad=null;list.forEach(function(it){const e=$(it[0]);if(e)e.setAttribute("aria-invalid",String(!it[1]));if(!it[1]&&!bad)bad=tx(it[2],it[3])});return bad}
+function invalidMsg(bad){return T[lang].invalid+(bad?tx(" الحقل المخالف: "," Offending field: ")+bad+".":"")}
+function fmtTick(v,span){
+ if(!isFinite(v))return "—";
+ const a=Math.abs(v);
+ if(a>=1e12||(isFinite(span)&&span>=1e12)||span===Infinity)return v===0?"0":v.toExponential(2);
+ const s=isFinite(span)&&span>0?span:0,step=s?s/4:(a||1)/4;
+ const dec=u=>Math.min(15,Math.max(0,Math.ceil(-Math.log10((step/u)/5))));
+ const trim=t=>t.includes(".")?t.replace(/\.?0+$/,""):t;
+ if(s>=1e4&&s>=a*0.02){const u=s>=1e9?1e9:s>=1e6?1e6:1e3,suf=u===1e9?"B":u===1e6?"M":"k";return trim((v/u).toFixed(dec(u)))+suf}
+ if(s>0&&s<1e-4)return v===0?"0":v.toExponential(1);
+ const d=s?Math.min(15,Math.max(0,2-Math.floor(Math.log10(s)))):(a?Math.min(15,Math.max(0,2-Math.floor(Math.log10(a)))):0);
+ if(a>=1e4){const t=v.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:d});return t==="-0"?"0":t}
+ const t=trim(v.toFixed(d));return t==="-0"?"0":t;
+}
+function chart(id,series,xlab,ylab,markers,ylab2){
+ const cv=$(id);if(!cv)return;const dpr=Math.min(devicePixelRatio||1,1.5);const W=cv.clientWidth||600,H=cv.clientHeight||235;
+ cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ const fin=pts=>pts.filter(p=>isFinite(p[0])&&isFinite(p[1]));
+ const left=series.filter(s=>s.axis!=="right"),right=series.filter(s=>s.axis==="right");
+ let pts=[];left.forEach(s=>pts.push.apply(pts,fin(s.pts)));if(markers)pts.push.apply(pts,fin(markers.map(m=>[m[0],m[1]])));
+ let ptsR=[];right.forEach(s=>ptsR.push.apply(ptsR,fin(s.pts)));
+ const ptsX=pts.concat(ptsR);
+ if(!ptsX.length){g.fillStyle="#a9bedd";g.font="14px system-ui";g.textAlign="center";g.fillText(lang==="ar"?"لا بيانات صالحة للرسم":"No valid data to chart",W/2,H/2);return}
+ const range=(arr,idx,free)=>{let lo=Infinity,hi=-Infinity;arr.forEach(p=>{lo=Math.min(lo,p[idx]);hi=Math.max(hi,p[idx])});
+  if(!free&&idx===1)lo=Math.min(0,lo);
+  const clampF=v=>v===Infinity?Number.MAX_VALUE:v===-Infinity?-Number.MAX_VALUE:v;
+  if(hi===lo){const pad=Math.abs(hi)*0.1||1;lo=clampF(lo-pad);hi=clampF(hi+pad)}
+  else if(free&&idx===1&&isFinite(hi-lo)&&(hi-lo)<Math.abs((hi+lo)/2)*0.04){const mid=(hi+lo)/2,pad=Math.max((hi-lo)/2,Math.abs(mid)*0.05);lo=clampF(mid-pad);hi=clampF(mid+pad)}
+  if(isFinite(hi-lo)){hi=clampF(hi+(hi-lo)*0.08);if(free)lo=clampF(lo-(hi-lo)*0.04)}
+  lo=clampF(lo);hi=clampF(hi);if(hi<=lo)hi=clampF(lo+Math.abs(lo)*0.1+1);
+  return[lo,hi]};
+ const freeBase=!!(series[0]&&series[0].freeBase);
+ const xr=range(ptsX,0,true),x0=xr[0],x1=xr[1];
+ const yr=pts.length?range(pts,1,freeBase):[0,1],y0=yr[0],y1=yr[1];
+ const zr=ptsR.length?range(ptsR,1,false):[0,1],z0=zr[0],z1=zr[1];
+ g.font="11px system-ui";
+ let lw=0;for(let i=0;i<=4;i++)lw=Math.max(lw,g.measureText(fmtTick(y0+(y1-y0)*i/4,y1-y0)).width);
+ let rw2=0;if(ptsR.length)for(let i=0;i<=4;i++)rw2=Math.max(rw2,g.measureText(fmtTick(z0+(z1-z0)*i/4,z1-z0)).width);
+ const L=Math.min(Math.max(46,lw+22),W*0.32),R=ptsR.length?Math.min(Math.max(46,rw2+22),W*0.32):12,Tp=14,B=34,pw=W-L-R,ph=H-Tp-B;
+ const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>Tp+ph-(v-y0)/(y1-y0)*ph,Z=v=>Tp+ph-(v-z0)/(z1-z0)*ph;
+ g.strokeStyle="rgba(125,211,252,.25)";g.fillStyle="#a9bedd";g.lineWidth=1;
+ for(let i=0;i<=4;i++){const yv=y0+(y1-y0)*i/4,y=Y(yv);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();
+  g.textAlign="right";g.fillText(fmtTick(yv,y1-y0),L-5,y+4);
+  if(ptsR.length){const zv=z0+(z1-z0)*i/4;g.textAlign="left";g.fillText(fmtTick(zv,z1-z0),W-R+5,Z(zv)+4)}
+  const xv=x0+(x1-x0)*i/4,xl=fmtTick(xv,x1-x0),xw=g.measureText(xl).width;
+  const xx=Math.max(xw/2+1,Math.min(W-xw/2-1,X(xv)));g.textAlign="center";g.fillText(xl,xx,H-B+16)}
+ g.textAlign="center";g.fillText(xlab,L+pw/2,H-4);
+ g.save();g.translate(13,Tp+ph/2);g.rotate(-Math.PI/2);g.fillText(ylab,0,0);g.restore();
+ if(ptsR.length&&ylab2){g.save();g.translate(W-13,Tp+ph/2);g.rotate(Math.PI/2);g.fillText(ylab2,0,0);g.restore()}
+ const cols=["#34d399","#7dd3fc","#c084fc","#fbbf24","#f472b6"];
+ series.forEach((s,si)=>{const Yf=s.axis==="right"?Z:Y;g.strokeStyle=s.color||cols[si%5];g.lineWidth=2.4;g.beginPath();let started=false;
+  s.pts.forEach(p=>{if(!isFinite(p[0])||!isFinite(p[1])){started=false;return}const x=X(p[0]),y=Yf(p[1]);if(!started){g.moveTo(x,y);started=true}else g.lineTo(x,y)});g.stroke();
+  if(s.dots){g.fillStyle=s.color||cols[si%5];fin(s.pts).forEach(p=>{g.beginPath();g.arc(X(p[0]),Yf(p[1]),3.4,0,7);g.fill()})}});
+ if(markers)fin(markers).forEach(m=>{g.fillStyle="#fbbf24";g.beginPath();g.arc(X(m[0]),Y(m[1]),5,0,7);g.fill();g.strokeStyle="#fff";g.stroke()});
+ g.font="11px system-ui";g.textAlign="left";let ly=Tp+12;
+ series.forEach((s,si)=>{const nFin=fin(s.pts).length;if(s.label&&(nFin>=2||(nFin>=1&&s.dots))){g.fillStyle=s.color||cols[si%5];g.fillText("■ "+s.label,L+6,ly);ly+=15}});
+}
+/*CORE-BEGIN — pure numeric core, extracted and reference-tested in Node*/
+const NUM_RE=/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+function normalizeDigits(text){return String(text).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/٫/g,".")}
+function parseList(text,opts){
+ opts=opts||{};const min=opts.min||1,max=opts.max||500;
+ if(typeof text!=="string"||!text.trim())return{ok:false,code:"empty"};
+ text=normalizeDigits(text);
+ if(/["';]/.test(text))return{ok:false,code:"quotes"};
+ const parts=text.split(/[,\s]+/).filter(p=>p.length>0);
+ if(parts.length<min||parts.length>max)return{ok:false,code:"rows",row:parts.length};
+ const vals=[];
+ for(let i=0;i<parts.length;i++){
+  if(!NUM_RE.test(parts[i]))return{ok:false,code:"number",row:i+1};
+  const v=Number(parts[i]);
+  if(!isFinite(v))return{ok:false,code:"number",row:i+1};
+  if(opts.nonneg&&v<0)return{ok:false,code:"range",row:i+1};
+  if(opts.positive&&v<=0)return{ok:false,code:"range",row:i+1};
+  vals.push(v);
+ }
+ return{ok:true,vals:vals};
+}
+const SAMPLE_LABEL_RE=/^# LAB 34 labelled (synthetic|educational) example - not real measurements$/;
+function parseCsvSeries(text,header,opts){
+ opts=opts||{};const minRows=opts.minRows||5,maxRows=opts.maxRows||5000;
+ if(typeof text!=="string"||!text.trim())return{ok:false,code:"empty"};
+ if(text.length>2097152)return{ok:false,code:"size"};
+ text=normalizeDigits(text.replace(/^\uFEFF/,""));
+ if(text.indexOf('"')>=0)return{ok:false,code:"quotes"};
+ let lines=text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").replace(/\n+$/,"").split("\n");
+ if(lines.length&&lines[0].trim().charAt(0)==="#"){
+  if(!SAMPLE_LABEL_RE.test(lines[0].trim()))return{ok:false,code:"comment",row:1};
+  lines=lines.slice(1);
+ }
+ if(lines.length>maxRows+1)return{ok:false,code:"rows",row:lines.length-1};
+ if(lines.length<2)return{ok:false,code:"rows",row:0};
+ const head=lines[0].split(",").map(c=>c.trim().toLowerCase());
+ if(head.length!==2||head[0]!==header[0]||head[1]!==header[1])return{ok:false,code:"header"};
+ const rows=[];
+ for(let i=1;i<lines.length;i++){
+  if(!lines[i].trim())return{ok:false,code:"blank",row:i+1};
+  const cells=lines[i].split(",");
+  if(cells.length!==2)return{ok:false,code:"cols",row:i+1};
+  const a=cells[0].trim(),b=cells[1].trim();
+  if(!NUM_RE.test(a)||!NUM_RE.test(b))return{ok:false,code:"number",row:i+1};
+  const x=Number(a),y=Number(b);
+  if(!isFinite(x)||!isFinite(y))return{ok:false,code:"number",row:i+1};
+  if(opts.yPositive&&y<=0)return{ok:false,code:"range",row:i+1};
+  if(opts.yNonneg&&y<0)return{ok:false,code:"range",row:i+1};
+  if(opts.xInteger&&!Number.isInteger(x))return{ok:false,code:"integer",row:i+1};
+  if(opts.xConsecutive){
+   if(!Number.isInteger(x)||x<0)return{ok:false,code:"consecutive",row:i+1};
+   if(rows.length&&x!==rows[rows.length-1][0]+1)return{ok:false,code:"consecutive",row:i+1};
+  }
+  if(rows.length&&x<=rows[rows.length-1][0])return{ok:false,code:"monotonic",row:i+1};
+  rows.push([x,y]);
+ }
+ if(rows.length<minRows||rows.length>maxRows)return{ok:false,code:"rows",row:rows.length};
+ return{ok:true,rows:rows};
+}
+function kirpichTc(lengthM,slope){return 0.0195*Math.pow(lengthM,0.77)*Math.pow(slope,-0.385)} /* minutes */
+function idfIntensity(a,b,c,tMin){return a/Math.pow(tMin+b,c)} /* mm/h */
+function rationalQ(C,iMmH,areaHa){return C*iMmH*areaHa/360} /* m3/s */
+function cnConvert(cn2,amc){
+ if(amc===1)return cn2/(2.281-0.01281*cn2);
+ if(amc===3)return cn2/(0.427+0.00573*cn2);
+ return cn2;
+}
+function scsRunoff(P,cn,lambda){
+ const S=25400/cn-254,Ia=lambda*S;
+ const Q=P>Ia?Math.pow(P-Ia,2)/(P-Ia+S):0;
+ return{S:S,Ia:Ia,Q:Q};
+}
+function convolveUH(uh,excess){
+ const out=new Array(uh.length+excess.length-1).fill(0);
+ for(let j=0;j<excess.length;j++)for(let k=0;k<uh.length;k++)out[j+k]+=uh[k]*excess[j];
+ return out;
+}
+function muskingumCoeffs(K,x,dt){
+ const D=K*(1-x)+dt/2;
+ return{c0:(dt/2-K*x)/D,c1:(dt/2+K*x)/D,c2:(K*(1-x)-dt/2)/D,
+  stable:dt>=2*K*x-1e-9*Math.max(1,Math.abs(2*K*x),Math.abs(dt))&&dt<=2*K*(1-x)+1e-9*Math.max(1,Math.abs(2*K*(1-x)),Math.abs(dt))};
+}
+function muskingumRoute(inflow,c){
+ const out=[inflow[0]];
+ for(let n=1;n<inflow.length;n++)out.push(c.c0*inflow[n]+c.c1*inflow[n-1]+c.c2*out[n-1]);
+ return out;
+}
+function gumbelFit(vals){
+ const n=vals.length,mean=vals.reduce((a,b)=>a+b,0)/n;
+ const variance=vals.reduce((a,b)=>a+(b-mean)*(b-mean),0)/(n-1);
+ const std=Math.sqrt(variance),alpha=std*Math.sqrt(6)/Math.PI;
+ const u=mean-0.5772156649015329*alpha;
+ return{n:n,mean:mean,std:std,alpha:alpha,u:u,
+  level:function(T){return u-alpha*Math.log(-Math.log(1-1/T))}};
+}
+function weibullPositions(vals){
+ const sorted=vals.slice().sort((a,b)=>b-a),n=vals.length;
+ return sorted.map((v,i)=>({rank:i+1,value:v,T:(n+1)/(i+1),p:(i+1)/(n+1)}));
+}
+function theisW(u){ /* W(u)=E1(u), series for u<2, continued fraction (Numerical Recipes) beyond */
+ if(!(u>0)||!isFinite(u))return NaN;
+ if(u<2){
+  let sum=0,term=1;
+  for(let k=1;k<=200;k++){term*=(-u)/k;const add=term/k;sum+=add;if(Math.abs(add)<1e-15*Math.max(1,Math.abs(sum)))break}
+  return -0.5772156649015329-Math.log(u)-sum;
+ }
+ let b=u+1,c=1e300,d=1/b,h=d;
+ for(let i=1;i<=200;i++){
+  const a=-i*i;b+=2;d=1/(a*d+b);c=b+a/c;const del=c*d;h*=del;
+  if(Math.abs(del-1)<1e-14)break;
+ }
+ return Math.exp(-u)*h;
+}
+function theisDrawdown(Q,T,S,r,t){
+ const u=r*r*S/(4*T*t),W=theisW(u);
+ return{u:u,W:W,s:Q/(4*Math.PI*T)*W,
+  cooperJacob:Q/(4*Math.PI*T)*Math.log(2.25*T*t/(r*r*S))};
+}
+function dupuitQ(K,H,hw,R,rw){return Math.PI*K*(H-hw)*(H+hw)/(Math.log(R)-Math.log(rw))}
+function ripplStorage(inflows,demand){
+ const n=inflows.length,totalIn=inflows.reduce((a,b)=>a+b,0);
+ const sustainable=demand*n<=totalIn+1e-9*Math.max(Math.abs(totalIn),Math.abs(demand*n));
+ let K=0,required=0,prevReq=-1,cycles=0,trace=[];
+ const maxCycles=sustainable?100:1;
+ while(cycles<maxCycles){
+  cycles++;trace=[];
+  for(let i=0;i<n;i++){K=Math.max(0,K+demand-inflows[i]);trace.push(K);if(K>required)required=K}
+  if(Math.abs(required-prevReq)<=1e-12*Math.max(required,prevReq))break;
+  prevReq=required;
+ }
+ let run=0,longest=0;
+ if(inflows.every(v=>v<demand))longest=n;
+ else for(let i=0;i<2*n;i++){if(inflows[i%n]<demand){run++;if(run>longest)longest=Math.min(run,n)}else run=0}
+ return{required:required,sustainable:sustainable,cycles:cycles,trace:trace,
+  meanInflow:totalIn/n,totalInflow:totalIn,longestDeficitRun:longest,
+  surplusPerCycle:totalIn-demand*n};
+}
+/*CORE-END*/
+function csvErrText(res,headerLabel){
+ const ar=lang==="ar";
+ const row=res.row!==undefined?(ar?" (صف/موضع "+res.row+")":" (row/position "+res.row+")"):"";
+ const msgs={
+  empty:ar?"النص فارغ.":"empty text.",
+  quotes:ar?"علامات اقتباس/فاصلة منقوطة غير مسموحة في التحقق الصارم.":"quotes/semicolons are not allowed in strict validation.",
+  header:ar?"الترويسة يجب أن تكون "+headerLabel+" (حالة الأحرف والمسافات وBOM متسامحة).":"header must be "+headerLabel+" (case, spaces and BOM are tolerated).",
+  size:ar?"النص أكبر من 2MB — رُفض قبل التحليل.":"text larger than 2MB — rejected before parsing.",
+  comment:ar?"سطر # الأول يجب أن يكون وسم العيّنة بالضبط كما في ملفات العيّنة، وفي أول سطر فقط.":"a leading # line must be the exact sample label as in the sample files, first line only.",
+  integer:ar?"العمود الأول (السنة) يجب أن يكون أعداداً صحيحة.":"first column (year) must be integers.",
+  consecutive:ar?"الفترات يجب أن تكون أعداداً صحيحة غير سالبة متتالية بخطوة 1 بلا فجوات.":"periods must be non-negative consecutive integers with step 1, no gaps.",
+  blank:ar?"سطر فارغ داخل البيانات.":"blank line inside the data.",
+  cols:ar?"كل صف يجب أن يكون عمودين بالضبط.":"every row must have exactly two columns.",
+  number:ar?"قيمة غير رقمية أو غير منتهية.":"non-numeric or non-finite value.",
+  monotonic:ar?"العمود الأول يجب أن يتزايد تماماً.":"first column must be strictly increasing.",
+  range:ar?"قيمة خارج النطاق المسموح (سالبة/صفرية حيث لا يجوز).":"value out of allowed range (negative/zero where not allowed).",
+  rows:ar?"عدد الصفوف/القيم خارج النطاق المسموح.":"row/value count outside the allowed range."
+ };
+ return (msgs[res.code]||res.code)+row;
+}
+function sectionFail(key,warnId,ids,chartId,bad,extra){
+ S[key]=null;clear(ids);warn(warnId,extra||invalidMsg(bad));
+ if(chartId)chart(chartId,[],"","");
+}
+function calcIdf(){
+ const a=num("iA"),b=num("iB"),c=num("iC"),dur=num("iDur"),C=num("iRunC"),A=num("iArea"),L=num("iLen"),sl=num("iSlope");
+ const bad=badField([["iA",a>0,"معامل a","coefficient a"],["iB",b>=0&&isFinite(b),"معامل b","coefficient b"],
+  ["iC",c>0&&c<2,"معامل c بين 0 و2","coefficient c in (0,2)"],["iDur",dur>0&&dur<=10080,"مدة العاصفة","storm duration"],
+  ["iRunC",C>=0&&C<=1,"معامل الجريان C","runoff coefficient C"],["iArea",A>0,"مساحة الحوض","catchment area"],
+  ["iLen",L>0,"طول المسار L","flow length L"],["iSlope",sl>0&&sl<1,"الميل S كسر بين 0 و1","slope S as a fraction in (0,1)"]]);
+ const ids=["rTc","rInt","rQrat","rDepth","rVolRat"];
+ if(bad)return sectionFail("idf","iWarn",ids,"chartIdf",bad);
+ const tc=kirpichTc(L,sl),i=idfIntensity(a,b,c,dur),Q=rationalQ(C,i,A);
+ const depth=i*dur/60,vol=depth/1000*A*10000;
+ if(!allFin([tc,i,Q,depth,vol]))return sectionFail("idf","iWarn",ids,"chartIdf",null,T[lang].overflow);
+ S.idf={coefficientsLabelledExample:true,a:a,b:b,c:c,durationMin:dur,runoffCoefficient:C,areaHa:A,
+  flowLengthM:L,slope:sl,tcMin:tc,intensityMmH:i,peakQM3s:Q,rainDepthMm:depth,rainVolumeM3:vol};
+ set("rTc",fmt(tc,1));set("rInt",fmt(i,1));set("rQrat",fmt(Q,3));set("rDepth",fmt(depth,1));set("rVolRat",fmt(vol,0));
+ const notes=[];
+ if(A>80)notes.push(tx("تنبيه: المساحة أكبر من ~80ha — Rational عادة للأحواض الصغيرة فقط، فالنتيجة تعليمية هشة هنا.","Warning: area exceeds ~80ha — Rational is normally for small catchments only, so this result is fragile/educational here."));
+ if(Math.abs(dur-tc)/tc>0.25)notes.push(tx("ملاحظة: مدة العاصفة بعيدة عن tc — ذروة Rational تفترض مدة ≈ tc.","Note: storm duration is far from tc — the Rational peak assumes duration ≈ tc."));
+ warn("iWarn",notes.join(" "));
+ const tLo=Math.min(5,dur,tc),tHi=Math.max(240,dur,tc),pts=[];
+ for(let i2=0;i2<=80;i2++){const t=tLo*Math.pow(tHi/tLo,i2/80);pts.push([t,idfIntensity(a,b,c,t)])}
+ chart("chartIdf",[{pts:pts,label:tx("منحنى IDF (مثال موسوم)","IDF curve (labelled example)")}],
+  tx("المدة t (min)","duration t (min)"),"i (mm/h)",[[dur,i],[tc,idfIntensity(a,b,c,tc)]]);
+}
+function calcScs(){
+ const P=num("cP"),cn2=num("cCN"),amc=parseInt($("cAMC").value,10),lam=num("cLam"),A=num("cArea");
+ const bad=badField([["cP",P>=0&&isFinite(P),"عمق المطر P","rainfall depth P"],
+  ["cCN",cn2>0&&cn2<=100,"CN بين 0 و100","CN in (0,100]"],["cAMC",[1,2,3].includes(amc),"AMC","AMC"],
+  ["cLam",lam>=0&&lam<1,"λ بين 0 و1","λ in [0,1)"],["cArea",A>0,"مساحة الحوض","catchment area"]]);
+ const ids=["rCnEff","rS","rIa","rQdepth","rQvol","rQcoef"];
+ if(bad)return sectionFail("scs","cWarn",ids,"chartScs",bad);
+ const cnEff=Math.min(100,cnConvert(cn2,amc)),r=scsRunoff(P,cnEff,lam);
+ const vol=r.Q/1000*A*1e6,ratio=P>0?r.Q/P:0;
+ if(!allFin([cnEff,r.S,r.Ia,r.Q,vol,ratio]))return sectionFail("scs","cWarn",ids,"chartScs",null,T[lang].overflow);
+ S.scs={rainfallMm:P,cnAmcII:cn2,amc:amc,cnEffective:cnEff,lambda:lam,areaKm2:A,
+  retentionMm:r.S,initialAbstractionMm:r.Ia,runoffDepthMm:r.Q,runoffVolumeM3:vol,runoffRatio:ratio,
+  cnAmcI:cnConvert(cn2,1),cnAmcIII:cnConvert(cn2,3)};
+ set("rCnEff",fmt(cnEff,1));set("rS",fmt(r.S,1));set("rIa",fmt(r.Ia,1));
+ set("rQdepth",fmt(r.Q,2));set("rQvol",fmt(vol,0));set("rQcoef",pct(ratio));
+ warn("cWarn",P<=r.Ia?tx("المطر لا يتجاوز الاستخلاص الأولي Ia — الجريان المباشر صفر في هذا النموذج.","Rainfall does not exceed initial abstraction Ia — direct runoff is zero in this model."):"");
+ const pmax=Math.max(P*1.4,r.Ia+50),pts=[];
+ for(let p=0;p<=pmax;p+=pmax/60)pts.push([p,scsRunoff(p,cnEff,lam).Q]);
+ chart("chartScs",[{pts:pts,label:"Q(P) SCS-CN"},{pts:[[0,0],[pmax,pmax]],label:"Q=P",color:"#c084fc"}],
+  "P (mm)","Q (mm)",[[P,r.Q]]);
+}
+function calcUh(){
+ const dt=num("uDt"),A=num("uArea");
+ const uhP=parseList($("uUh").value,{min:2,max:200,nonneg:true});
+ const exP=parseList($("uEx").value,{min:1,max:200,nonneg:true});
+ const bad=badField([["uDt",dt>0&&dt<=168,"الخطوة Δt","time step Δt"],["uArea",A>0,"مساحة الحوض","catchment area"],
+  ["uUh",uhP.ok,"قائمة UH","UH list"],["uEx",exP.ok,"قائمة المطر الفائض","excess list"]]);
+ const ids=["rUhPeak","rUhTtp","rUhVolOut","rUhVolIn","rUhRatio","rUhDepth"];
+ if(bad){
+  const extra=!uhP.ok?tx("قائمة UH مرفوضة: ","UH list rejected: ")+csvErrText(uhP,""):
+   !exP.ok?tx("قائمة المطر الفائض مرفوضة: ","Excess list rejected: ")+csvErrText(exP,""):null;
+  return sectionFail("uh","uWarn",ids,"chartUh",bad,extra);
+ }
+ const uh=uhP.vals,ex=exP.vals,out=convolveUH(uh,ex);
+ const peak=Math.max.apply(null,out),ttp=out.indexOf(peak)*dt;
+ const volOut=out.reduce((a,b)=>a+b,0)*dt*3600;
+ const excessDepth=ex.reduce((a,b)=>a+b,0),volIn=excessDepth/1000*A*1e6;
+ const unitDepth=uh.reduce((a,b)=>a+b,0)*dt*3600/(A*1e6)*1000;
+ const ratio=volIn>0?volOut/volIn:null;
+ if(!allFin([peak,ttp,volOut,volIn,unitDepth,ratio]))return sectionFail("uh","uWarn",ids,"chartUh",null,T[lang].overflow);
+ S.uh={dtH:dt,areaKm2:A,uhOrdinates:uh,excessMm:ex,outflowM3s:out,peakM3s:peak,timeToPeakH:ttp,
+  outflowVolumeM3:volOut,excessVolumeM3:volIn,volumeRatio:ratio,impliedUnitDepthMm:unitDepth};
+ set("rUhPeak",fmt(peak,1));set("rUhTtp",fmt(ttp,1));set("rUhVolOut",fmt(volOut,0));
+ set("rUhVolIn",fmt(volIn,0));set("rUhRatio",ratio===null?"—":fmt(ratio,3));set("rUhDepth",fmt(unitDepth,3));
+ warn("uWarn",ratio!==null&&Math.abs(ratio-1)>0.05?
+  tx("تنبيه اتساق: نسبة الحجم بعيدة عن 1 — UH غير متسقة مع المساحة المدخلة (عمق الوحدة الضمني ليس 1mm). الالتفاف نفسه حافظ للحجم رياضياً.","Consistency warning: volume ratio far from 1 — the UH is inconsistent with the entered area (implied unit depth is not 1mm). The convolution itself conserves volume mathematically."):"");
+ chart("chartUh",[
+  {pts:out.map((v,i)=>[i*dt,v]),label:tx("الهيدروغراف المباشر","direct runoff")},
+  {pts:uh.map((v,i)=>[i*dt,v]),label:"UH",color:"#c084fc",dots:true,axis:"right"},
+  {pts:ex.map((v,i)=>[i*dt,v]),label:tx("مطر فائض","excess"),color:"#fbbf24",dots:true,axis:"right"}],
+  tx("الزمن (h)","time (h)"),"Q (m³/s)",[[ttp,peak]],"UH / mm");
+}
+function calcMusk(){
+ const K=num("mK"),x=num("mX"),dt=num("mDt");
+ const inP=parseList($("mIn").value,{min:3,max:500,nonneg:true});
+ const bad=badField([["mK",K>0,"المعامل K","parameter K"],["mX",x>=0&&x<=0.5,"x بين 0 و0.5","x in [0,0.5]"],
+  ["mDt",dt>0,"الخطوة Δt","time step Δt"],["mIn",inP.ok,"قائمة الهيدروغراف الداخل","inflow list"]]);
+ const ids=["rC0","rC1","rC2","rMuskPeakIn","rMuskPeakOut","rMuskAtt","rMuskLag"];
+ if(bad)return sectionFail("muskingum","mWarn",ids,"chartMusk",bad,
+  !inP.ok?tx("قائمة الداخل مرفوضة: ","Inflow list rejected: ")+csvErrText(inP,""):null);
+ const inflow=inP.vals,c=muskingumCoeffs(K,x,dt),out=muskingumRoute(inflow,c);
+ const peakIn=Math.max.apply(null,inflow),peakOut=Math.max.apply(null,out);
+ const att=peakIn>0?1-peakOut/peakIn:0;
+ const idxIn=inflow.indexOf(peakIn),idxOut=out.indexOf(peakOut);
+ const lag=(idxOut-idxIn)*dt;
+ if(!allFin([c.c0,c.c1,c.c2,peakIn,peakOut,att,lag].concat(out)))
+  return sectionFail("muskingum","mWarn",ids,"chartMusk",null,T[lang].overflow);
+ S.muskingum={K_h:K,x:x,dtH:dt,c0:c.c0,c1:c.c1,c2:c.c2,coefficientSum:c.c0+c.c1+c.c2,
+  stabilityRangeH:[2*K*x,2*K*(1-x)],stable:c.stable,inflowM3s:inflow,outflowM3s:out,
+  peakInM3s:peakIn,peakOutM3s:peakOut,attenuationRatio:att,lagH:lag,
+  peakInIndex:idxIn,peakOutIndex:idxOut,initialCondition:"O0=I0"};
+ set("rC0",fmt(c.c0,4));set("rC1",fmt(c.c1,4));set("rC2",fmt(c.c2,4));
+ set("rMuskPeakIn",fmt(peakIn,1));set("rMuskPeakOut",fmt(peakOut,1));
+ set("rMuskAtt",pct(att));set("rMuskLag",fmt(lag,1));
+ const notes=[];
+ if(!c.stable)notes.push(tx("تحذير استقرار: Δt خارج النطاق 2Kx≤Δt≤2K(1−x) أي ["+fmt(2*K*x,2)+"h , "+fmt(2*K*(1-x),2)+"h] — قد تظهر قيم سالبة/تذبذب؛ النتائج معروضة كما هي بلا إخفاء.",
+  "Stability warning: Δt is outside 2Kx≤Δt≤2K(1−x), i.e. ["+fmt(2*K*x,2)+"h , "+fmt(2*K*(1-x),2)+"h] — negative values/oscillation may appear; results are shown as computed, not hidden."));
+ if(idxOut===0)notes.push(tx("تنبيه: ذروة الخارج عند أول قيمة (O0=I0 شرط ابتدائي) — قد تكون أثر شرط ابتدائي لا توجيهاً، والتأخر/التوهين هنا غير موثوقين.",
+  "Warning: outflow peak is at the first ordinate (O0=I0 initial condition) — it may be an initial-condition artefact, not routing; lag/attenuation here are unreliable."));
+ if(idxIn===inflow.length-1||idxOut===out.length-1)notes.push(tx("تنبيه: ذروة عند آخر قيمة — الهيدروغراف مقتطع؛ مدّد السلسلة قبل اعتماد الذروة/التأخر/التوهين.",
+  "Warning: a peak sits at the last ordinate — the hydrograph is truncated; extend the series before trusting peak/lag/attenuation."));
+ if(lag<0)notes.push(tx("تنبيه: تأخر سالب ("+fmt(lag,1)+"h) — ذروة الخارج قبل ذروة الداخل، علامة شرط ابتدائي/اقتطاع أو مخالفة استقرار، لا انتقال فيزيائي.",
+  "Warning: negative lag ("+fmt(lag,1)+"h) — outflow peak precedes inflow peak, a sign of initial-condition/truncation or stability violation, not physical translation."));
+ if(out.some(v=>v<0))notes.push(tx("ظهرت قيم خارج سالبة — علامة كلاسيكية على مخالفة الاستقرار أو x كبير.","Negative outflow values appeared — a classic sign of stability violation or large x."));
+ warn("mWarn",notes.join(" "));
+ chart("chartMusk",[
+  {pts:inflow.map((v,i)=>[i*dt,v]),label:tx("داخل I","inflow I"),color:"#7dd3fc",dots:true},
+  {pts:out.map((v,i)=>[i*dt,v]),label:tx("خارج موجَّه O","routed outflow O")}],
+  tx("الزمن (h)","time (h)"),"Q (m³/s)",[[idxOut*dt,peakOut]]);
+}
+function floodSeries(){
+ const csvText=$("fCsv").value;
+ if(csvText.trim()){
+  const p=parseCsvSeries(csvText,["year","peak_flow"],{minRows:5,maxRows:5000,yPositive:true,xInteger:true});
+  if(!p.ok)return{ok:false,source:"csv",err:p,header:"year,peak_flow"};
+  return{ok:true,source:"csv",vals:p.rows.map(r=>r[1]),years:p.rows.map(r=>r[0])};
+ }
+ const p=parseList($("fSeries").value,{min:5,max:5000,positive:true});
+ if(!p.ok)return{ok:false,source:"example",err:p,header:""};
+ return{ok:true,source:"example",vals:p.vals,years:null};
+}
+function calcFlood(){
+ const ids=["rFn","rFmean","rFstd","rFalpha","rFu","rFQ100"];
+ const src=floodSeries();
+ const badge=$("fSource");
+ if(!src.ok){
+  badge.textContent=tx("مصدر مرفوض — صحّح البيانات","Source rejected — fix the data");
+  badge.className="badge";
+  badField([["fCsv",src.source!=="csv","CSV الفيضان","flood CSV"],["fSeries",src.source!=="example","سلسلة القمم","maxima series"]]);
+  $("fTable").innerHTML="";
+  return sectionFail("flood","fWarn",ids,"chartFlood",null,
+   src.source==="csv"?T[lang].csvBad+csvErrText(src.err,src.header)
+    :tx("قائمة القمم مرفوضة: ","Maxima list rejected: ")+csvErrText(src.err,""));
+ }
+ badField([["fCsv",true,"",""],["fSeries",true,"",""]]);
+ badge.textContent=src.source==="csv"?tx("سلسلة مستوردة من CSV المستخدم — لا وسم مثال","User-imported CSV series — no example label"):
+  tx("سلسلة افتراضية اصطناعية موسومة — ليست قياسات نهر حقيقي","Labelled synthetic default series — not real river measurements");
+ badge.className="badge"+(src.source==="csv"?" real":"");
+ const vals=src.vals,fit=gumbelFit(vals),pos=weibullPositions(vals);
+ const periods=[2,5,10,25,50,100,200,500];
+ const levels=periods.map(Tp=>({T:Tp,exceedance:1/Tp,level:fit.level(Tp),extrapolation:Tp>2*fit.n}));
+ if(!allFin([fit.mean,fit.std,fit.alpha,fit.u].concat(levels.map(l=>l.level)))||fit.std<=0){
+  $("fTable").innerHTML="";
+  return sectionFail("flood","fWarn",ids,"chartFlood",null,
+   fit.std<=0?tx("كل القمم متساوية — الانحراف المعياري صفر فلا ملاءمة Gumbel.","All maxima are equal — zero standard deviation, no Gumbel fit."):T[lang].overflow);
+ }
+ S.flood={source:src.source==="csv"?"user-csv":"labelled-synthetic-example",years:src.years,annualMaxima:vals,
+  n:fit.n,mean:fit.mean,std:fit.std,gumbelAlpha:fit.alpha,gumbelU:fit.u,
+  weibull:pos,returnLevels:levels,q100:fit.level(100)};
+ set("rFn",fmt(fit.n,0));set("rFmean",fmt(fit.mean,1));set("rFstd",fmt(fit.std,1));
+ set("rFalpha",fmt(fit.alpha,2));set("rFu",fmt(fit.u,1));set("rFQ100",fmt(fit.level(100),1));
+ const fNotes=[tx("تعليمي: مستويات T الأطول من ضعف طول السجل ("+fmt(2*fit.n,0)+" سنة) استقراء هش ومعلَّمة في الجدول — لا تعتمد عليها لتصميم أو سلامة فيضان.",
+  "Educational: levels with T beyond twice the record length ("+fmt(2*fit.n,0)+" years) are fragile extrapolation, flagged in the table — do not rely on them for design or flood safety.")];
+ if(fit.u<=0||levels.some(l=>l.level<=0))fNotes.push(tx("تحذير ملاءمة: u أو بعض مستويات العودة ≤0 — ملاءمة Gumbel ضعيفة هنا (قيمة شاذة/التواء شديد)؛ راجع البيانات وفكّر بتحويل لوغاريتمي (مثل Log-Pearson) خارج هذا المختبر قبل أي اعتماد.",
+  "Fit warning: u or some return levels are ≤0 — the Gumbel fit is poor here (outlier/strong skew); check the data and consider a log transform (e.g. Log-Pearson) outside this lab before relying on it."));
+ warn("fWarn",fNotes.join(" "));
+ const tbl=$("fTable");tbl.innerHTML="";
+ const cap=document.createElement("caption");
+ cap.textContent=tx("مستويات عودة Gumbel (طريقة العزوم) — تعليمية","Gumbel return levels (method of moments) — educational");
+ tbl.append(cap);
+ const thead=document.createElement("thead"),hrow=document.createElement("tr");
+ [tx("فترة العودة T (سنة)","Return period T (yr)"),tx("احتمال التجاوز السنوي","Annual exceedance prob."),
+  tx("المستوى xT (m³/s)","Level xT (m³/s)"),tx("ملاحظة","Note")].forEach(h=>{
+  const th=document.createElement("th");th.scope="col";th.textContent=h;hrow.append(th)});
+ thead.append(hrow);tbl.append(thead);
+ const tbody=document.createElement("tbody");
+ levels.forEach(l=>{
+  const tr=document.createElement("tr");
+  [fmt(l.T,0),fmt(l.exceedance,4),fmt(l.level,1),
+   l.extrapolation?tx("استقراء — أطول من ضعف السجل","extrapolation — beyond 2× record"):""].forEach((v,i)=>{
+   const td=document.createElement("td");td.textContent=v;if(i===3&&l.extrapolation)td.className="hl";tr.append(td)});
+  tbody.append(tr);
+ });
+ tbl.append(tbody);
+ const tmax=Math.max(100,Math.ceil(Math.max.apply(null,pos.map(p=>p.T))*1.2));
+ const curve=[];for(let i=0;i<=80;i++){const Tp=1.05*Math.pow(tmax/1.05,i/80);curve.push([Tp,fit.level(Tp)])}
+ chart("chartFlood",[
+  {pts:curve,label:tx("ملاءمة Gumbel","Gumbel fit")},
+  {pts:pos.map(p=>[p.T,p.value]),label:tx("نقاط Weibull","Weibull points"),color:"#fbbf24",dots:true}],
+  tx("فترة العودة T (سنة)","return period T (yr)"),"Q (m³/s)",[[100,fit.level(100)]]);
+}
+function calcGw(){
+ const Q=num("gQ"),T=num("gT"),Sv=num("gS"),r=num("gR"),t=num("gTtime");
+ const K=num("gK"),H=num("gH"),hw=num("gHw"),R=num("gRad"),rw=num("gRw");
+ const bad=badField([["gQ",Q>0,"معدل الضخ Q","pumping rate Q"],["gT",T>0,"الناقلية T","transmissivity T"],
+  ["gS",Sv>0&&Sv<1,"معامل التخزين S","storage coefficient S"],["gR",r>0&&(!(rw>0)||r>=rw),"المسافة r لا تقل عن rw","distance r at least rw"],
+  ["gTtime",t>0,"زمن الضخ t","pumping time t"],["gK",K>0,"النفاذية K","conductivity K"],
+  ["gH",H>0,"السماكة H","thickness H"],["gHw",hw>=0&&hw<H,"hw أصغر من H","hw below H"],
+  ["gRad",R>rw,"R أكبر من rw","R greater than rw"],["gRw",rw>0,"نصف قطر البئر rw","well radius rw"]]);
+ const ids=["rU","rWu","rDraw","rDrawCJ","rDupQ","rSpecCap"];
+ if(bad)return sectionFail("groundwater","gWarn",ids,"chartGw",bad);
+ const th=theisDrawdown(Q,T,Sv,r,t),dq=dupuitQ(K,H,hw,R,rw),spec=dq/(H-hw);
+ const cjOk=th.u<0.01;
+ if(!allFin([th.u,th.W,th.s,cjOk?th.cooperJacob:null,dq,spec]))
+  return sectionFail("groundwater","gWarn",ids,"chartGw",null,T[lang].overflow);
+ S.groundwater={pumpingRateM3d:Q,transmissivityM2d:T,storageCoefficient:Sv,distanceM:r,timeD:t,
+  u:th.u,wellFunctionW:th.W,drawdownM:th.s,cooperJacobDrawdownM:cjOk?th.cooperJacob:null,
+  cooperJacobValidUbelow001:th.u<0.01,conductivityMd:K,saturatedThicknessM:H,wellWaterDepthM:hw,
+  radiusInfluenceM:R,wellRadiusM:rw,dupuitQM3d:dq,specificCapacityM3dPerM:spec};
+ set("rU",fmt(th.u));set("rWu",fmt(th.W,4));set("rDraw",fmt(th.s,3));
+ set("rDrawCJ",cjOk?fmt(th.cooperJacob,3):"—");set("rDupQ",fmt(dq,0));set("rSpecCap",fmt(spec,1));
+ warn("gWarn",th.u<0.01?
+  tx("u<0.01 — تقريب Cooper–Jacob اللوغاريتمي صالح تقريباً هنا ويقارب Theis؛ القيمة المعتمدة هي Theis الدقيقة.","u<0.01 — the Cooper–Jacob log approximation is approximately valid here and close to Theis; the reported value is exact Theis."):
+  tx("تنبيه: u≥0.01 — تقريب Cooper–Jacob غير صالح هنا فقيمته محجوبة (—)؛ اعتمد قيمة Theis الدقيقة W(u).","Warning: u≥0.01 — Cooper–Jacob is not valid here so its value is suppressed (—); rely on the exact Theis W(u) value."));
+ const pts=[],rLo=Math.min(rw,r),rHi=Math.max(R,r),lgLo=Math.log(rLo),lgHi=Math.log(rHi);
+ for(let i=0;i<=60;i++){const rr=Math.exp(lgLo+(lgHi-lgLo)*i/60);pts.push([Math.log10(rr),theisDrawdown(Q,T,Sv,rr,t).s])}
+ chart("chartGw",[{pts:pts,label:tx("هبوط Theis مقابل المسافة","Theis drawdown vs distance")}],
+  "log10 r (m)",tx("الهبوط s (m)","drawdown s (m)"),[[Math.log10(r),th.s]]);
+}
+function reservoirSeries(){
+ const csvText=$("vCsv").value;
+ if(csvText.trim()){
+  const p=parseCsvSeries(csvText,["period","inflow"],{minRows:3,maxRows:5000,yNonneg:true,xConsecutive:true});
+  if(!p.ok)return{ok:false,source:"csv",err:p,header:"period,inflow"};
+  return{ok:true,source:"csv",vals:p.rows.map(r=>r[1]),periods:p.rows.map(r=>r[0])};
+ }
+ const p=parseList($("vIn").value,{min:3,max:5000,nonneg:true});
+ if(!p.ok)return{ok:false,source:"example",err:p,header:""};
+ return{ok:true,source:"example",vals:p.vals,periods:null};
+}
+function calcRes(){
+ const ids=["rVmean","rVreq","rVratio","rVdef","rVspill"];
+ const dem=num("vDem"),src=reservoirSeries();
+ const badge=$("vSource");
+ const badDem=badField([["vDem",dem>=0&&isFinite(dem),"الطلب D","demand D"]]);
+ if(!src.ok){
+  badge.textContent=tx("مصدر مرفوض — صحّح البيانات","Source rejected — fix the data");
+  badge.className="badge";
+  badField([["vCsv",src.source!=="csv","CSV الخزان","reservoir CSV"],["vIn",src.source!=="example","سلسلة الوارد","inflow series"]]);
+ }else{
+  badField([["vCsv",true,"",""],["vIn",true,"",""]]);
+  badge.textContent=src.source==="csv"?tx("سلسلة مستوردة من CSV المستخدم — لا وسم مثال","User-imported CSV series — no example label"):
+   tx("سلسلة افتراضية مثال تعليمي موسوم — ليست قياسات خزان حقيقي","Labelled educational example series — not real reservoir measurements");
+  badge.className="badge"+(src.source==="csv"?" real":"");
+ }
+ if(badDem||!src.ok){
+  const srcMsg=!src.ok?(src.source==="csv"?T[lang].csvBad+csvErrText(src.err,src.header)
+   :tx("قائمة الوارد مرفوضة: ","Inflow list rejected: ")+csvErrText(src.err,"")):null;
+  const demMsg=badDem?invalidMsg(badDem):null;
+  return sectionFail("reservoir","vWarn",ids,"chartRes",null,[demMsg,srcMsg].filter(Boolean).join(" "));
+ }
+ const inflows=src.vals,rp=ripplStorage(inflows,dem);
+ const ratio=rp.meanInflow>0?dem/rp.meanInflow:null;
+ if(!allFin([rp.required,rp.meanInflow,ratio,rp.surplusPerCycle]))
+  return sectionFail("reservoir","vWarn",ids,"chartRes",null,T[lang].overflow);
+ S.reservoir={source:src.source==="csv"?"user-csv":"labelled-educational-example",periods:src.periods,
+  inflowPerPeriod:inflows,demandPerPeriod:dem,meanInflow:rp.meanInflow,
+  requiredStorage:rp.required,sustainable:rp.sustainable,cyclesToConverge:rp.cycles,
+  demandToMeanRatio:ratio,longestDeficitRunPeriods:rp.longestDeficitRun,surplusPerCycle:rp.surplusPerCycle};
+ set("rVmean",fmt(rp.meanInflow,2));set("rVreq",fmt(rp.required,2));
+ set("rVratio",ratio===null?"—":pct(ratio));set("rVdef",fmt(rp.longestDeficitRun,0));
+ set("rVspill",fmt(rp.surplusPerCycle,2));
+ warn("vWarn",rp.sustainable?"":tx("تنبيه: الطلب يتجاوز متوسط الوارد — لا تخزين منتهٍ يكفي على المدى الطويل؛ القيمة المعروضة لدورة واحدة فقط موسومة، والخزان سيفرغ حتماً بتكرار هذا السجل.",
+  "Warning: demand exceeds mean inflow — no finite storage suffices long-term; the value shown is for a single cycle only, labelled, and the reservoir would inevitably empty if this record repeats."));
+ let cumI=0,cumD=0;const ptsI=[[0,0]],ptsD=[[0,0]];
+ inflows.forEach((v,i)=>{cumI+=v;cumD+=dem;ptsI.push([i+1,cumI]);ptsD.push([i+1,cumD])});
+ chart("chartRes",[
+  {pts:ptsI,label:tx("وارد تراكمي (Rippl)","cumulative inflow (Rippl)")},
+  {pts:ptsD,label:tx("طلب تراكمي","cumulative demand"),color:"#c084fc"},
+  {pts:rp.trace.map((v,i)=>[i+1,v]),label:tx("عجز متتابع K","sequent deficit K"),color:"#fbbf24",axis:"right"}],
+  tx("الفترة","period"),"Mm³",null,"K (Mm³)");
+}
+const KPI_DEFS=[
+ ["kQrat","ذروة Rational Q (m³/s)","Rational peak Q (m³/s)",()=>S.idf?fmt(S.idf.peakQM3s,3):"—"],
+ ["kTc","زمن التركيز tc (min)","Time of concentration tc (min)",()=>S.idf?fmt(S.idf.tcMin,1):"—"],
+ ["kInt","شدة IDF ‏i (mm/h)","IDF intensity i (mm/h)",()=>S.idf?fmt(S.idf.intensityMmH,1):"—"],
+ ["kCn","CN الفعّال (AMC)","Effective CN (AMC)",()=>S.scs?fmt(S.scs.cnEffective,1):"—"],
+ ["kRunD","عمق جريان SCS (mm)","SCS runoff depth (mm)",()=>S.scs?fmt(S.scs.runoffDepthMm,2):"—"],
+ ["kRunV","حجم جريان SCS (m³)","SCS runoff volume (m³)",()=>S.scs?fmt(S.scs.runoffVolumeM3,0):"—"],
+ ["kUhP","ذروة هيدروغراف الوحدة (m³/s)","UH convolution peak (m³/s)",()=>S.uh?fmt(S.uh.peakM3s,1):"—"],
+ ["kMuskP","ذروة Muskingum الخارجة (m³/s)","Muskingum outflow peak (m³/s)",()=>S.muskingum?fmt(S.muskingum.peakOutM3s,1)+(S.muskingum.stable?"":" ⚠"):"—"],
+ ["kMuskA","توهين Muskingum","Muskingum attenuation",()=>S.muskingum?pct(S.muskingum.attenuationRatio)+(S.muskingum.stable?"":" ⚠"):"—"],
+ ["kQ100","فيضان 100 سنة Gumbel (m³/s)","Gumbel Q100 (m³/s)",()=>S.flood?fmt(S.flood.q100,1):"—"],
+ ["kDraw","هبوط Theis ‏s (m)","Theis drawdown s (m)",()=>S.groundwater?fmt(S.groundwater.drawdownM,3):"—"],
+ ["kDup","تصريف Dupuit (m³/d)","Dupuit discharge (m³/d)",()=>S.groundwater?fmt(S.groundwater.dupuitQM3d,0):"—"],
+ ["kSpec","سعة نوعية (m³/d/m)","Specific capacity (m³/d/m)",()=>S.groundwater?fmt(S.groundwater.specificCapacityM3dPerM,1):"—"],
+ ["kStore","تخزين Rippl المطلوب (Mm³)","Rippl required storage (Mm³)",()=>S.reservoir?fmt(S.reservoir.requiredStorage,2)+(S.reservoir.sustainable?"":" ⚠"):"—"]
+];
+const prevKpi={};
+function renderKpis(){
+ const box=$("kpis");box.innerHTML="";
+ KPI_DEFS.forEach(function(def){
+  const val=def[3]();
+  const div=document.createElement("div");
+  const flagged=(def[0]==="kStore"&&S.reservoir&&!S.reservoir.sustainable)||
+   ((def[0]==="kMuskP"||def[0]==="kMuskA")&&S.muskingum&&!S.muskingum.stable);
+  div.className="kpi"+(flagged?" flag":"")+(prevKpi[def[0]]!==undefined&&prevKpi[def[0]]!==val?" changed":"");
+  if(flagged)div.title=def[0]==="kStore"?tx("⚠ الطلب يتجاوز متوسط الوارد — لا تخزين منتهٍ يكفي","⚠ Demand exceeds mean inflow — no finite storage suffices")
+   :tx("⚠ Muskingum خارج نطاق الاستقرار","⚠ Muskingum outside the stability range");
+  prevKpi[def[0]]=val;
+  const k=document.createElement("div");k.className="k";k.textContent=lang==="ar"?def[1]:def[2];
+  const v=document.createElement("div");v.className="v";v.id=def[0];v.textContent=val;
+  div.append(k,v);box.append(div);
+ });
+}
+function recalc(){calcIdf();calcScs();calcUh();calcMusk();calcFlood();calcGw();calcRes();renderKpis()}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);log(T[lang].exported+": "+name)}
+const DISCLAIMER_AR="تعليمي فقط — ليس تصميماً هيدرولوجياً ولا دراسة فيضان ولا سلامة سد أو بئر ولا مطابقة كود. الافتراضيات أمثلة تعليمية موسومة (معاملات IDF، سلسلة قمم اصطناعية، وارد خزان مثالي) لا قياسات موقع؛ النماذج: Rational/Kirpich لأحواض صغيرة، SCS-CN حدث واحد λ قابل للتعديل، UH خطي ثابت، Muskingum تخزين خطي بفحص استقرار، Gumbel بعزوم مع تحذير استقراء، Theis محصور لا نهائي وCooper–Jacob عند u<0.01 فقط، Dupuit مستقر، Rippl حتمي بلا تبخر/موثوقية.";
+const DISCLAIMER="Educational only — not hydrologic design, a flood study, dam or well safety, or code compliance. Defaults are labelled educational examples (IDF coefficients, synthetic annual-maxima series, example reservoir inflow), not site measurements; models: Rational/Kirpich for small catchments, single-event SCS-CN with adjustable lambda, linear time-invariant UH, Muskingum linear storage with stability check, method-of-moments Gumbel with extrapolation warning, infinite confined Theis with Cooper-Jacob only for u<0.01, steady Dupuit, deterministic Rippl without evaporation/reliability.";
+$("expJson").addEventListener("click",()=>download("lab34-hydrology-water-resources.json",JSON.stringify({lab:"LAB 34 Hydrology & Water Resources Engineering",developer:"Developer Mortada / المطور مرتضى",contact:{instagram:"@hd34",phones:["+17633422732","+447576061496"]},disclaimer:lang==="ar"?DISCLAIMER_AR:DISCLAIMER,disclaimerEn:DISCLAIMER,exportedAt:new Date().toISOString(),results:S},(k,v)=>(typeof v==="number"&&!isFinite(v))?"invalid-or-unavailable":v,2),"application/json"));
+$("expCsv").addEventListener("click",()=>{
+ const rows=[["section","metric","value"]];
+ rows.push(["meta","lab","LAB 34 Hydrology & Water Resources Engineering"],["meta","exportedAt",new Date().toISOString()],["meta","developer","Developer Mortada / المطور مرتضى"],["meta","instagram","instagram: @hd34"],["meta","phones","phones: +17633422732 +447576061496"],["meta","disclaimer",lang==="ar"?DISCLAIMER_AR:DISCLAIMER]);
+ const walk=(sec,obj)=>{if(obj===null||obj===undefined){rows.push([sec,"status","invalid-or-unavailable"]);return}Object.entries(obj).forEach(function(en){const k=en[0],v=en[1];
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object")v.forEach((item,i)=>walk(sec+"."+k+"["+i+"]",item));
+  else if(v!==null&&typeof v==="object")walk(sec+"."+k,v);
+  else rows.push([sec,k,v===null?"not-applicable":(v===undefined||(typeof v==="number"&&!isFinite(v)))?"invalid-or-unavailable":Array.isArray(v)?v.join(" "):String(v)])})};
+ Object.entries(S).forEach(function(en){walk(en[0],en[1])});
+ const safe=c=>{const s=String(c);
+  const t=s.replace(/^[\s ]+/,"");
+  const guarded=/^[=+\-@|\t\r]/.test(t)&&!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(t)?"'"+s:s;
+  return '"'+guarded.replace(/"/g,'""')+'"'};
+ const csv=rows.map(r=>r.map(safe).join(",")).join("\n");
+ download("lab34-hydrology-water-resources.csv","﻿"+csv,"text/csv;charset=utf-8");
+});
+function applyLang(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(e=>{e.textContent=l==="ar"?e.dataset.ar:e.dataset.en});
+ $("langAr").setAttribute("aria-pressed",String(l==="ar"));$("langEn").setAttribute("aria-pressed",String(l==="en"));
+ $("sabInput").placeholder=T[l].ask;$("sabInput").setAttribute("aria-label",l==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+ $("sabBtn").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("fCsvFile").setAttribute("aria-label",l==="ar"?"استيراد ملف CSV فيضان":"Import flood CSV file");
+ $("vCsvFile").setAttribute("aria-label",l==="ar"?"استيراد ملف CSV خزان":"Import reservoir CSV file");
+ $("langGroup").setAttribute("aria-label",l==="ar"?"اللغة":"Language");
+ $("tocNav").setAttribute("aria-label",l==="ar"?"الأقسام":"Sections");
+ if(!sabStarted&&$("sabMsgs").children.length===1)$("sabMsgs").firstChild.textContent=T[l].hello;
+ $("sabClose").setAttribute("aria-label",l==="ar"?"إغلاق":"Close");
+ document.title=l==="ar"?"LAB 34 — مختبر الهيدرولوجيا وهندسة الموارد المائية":"LAB 34 — Hydrology & Water Resources Engineering Lab";
+ [["chartIdf","رسم منحنى IDF","IDF curve chart"],["chartScs","رسم جريان SCS-CN","SCS-CN runoff chart"],
+  ["chartUh","رسم هيدروغراف الوحدة","Unit hydrograph chart"],["chartMusk","رسم توجيه Muskingum","Muskingum routing chart"],
+  ["chartFlood","رسم تكرار الفيضان","Flood frequency chart"],["chartGw","رسم هبوط Theis","Theis drawdown chart"],
+  ["chartRes","رسم منحنى Rippl الكتلي","Rippl mass curve chart"]]
+  .forEach(function(it){const c=$(it[0]);c.setAttribute("role","img");c.setAttribute("aria-label",l==="ar"?it[1]:it[2])});
+ renderQuick();recalc();
+}
+$("langAr").addEventListener("click",()=>{applyLang("ar");log(T.ar.lang)});
+$("langEn").addEventListener("click",()=>{applyLang("en");log(T.en.lang)});
+document.querySelectorAll("input,textarea,select").forEach(e=>{
+ if(e.id==="sabInput"||e.id==="fCsvFile"||e.id==="vCsvFile")return;
+ e.addEventListener("input",recalc);
+ e.addEventListener("change",()=>{recalc();if(Object.values(S).some(v=>v))log(T[lang].changed)});
+});
+$("useTc").addEventListener("click",()=>{
+ if(!S.idf){log(T[lang].invalid);return}
+ const tc=S.idf.tcMin,rounded=Number(tc.toFixed(2));
+ if(!(isFinite(tc)&&rounded>0&&rounded<=10080)){
+  log(tx("tc = "+fmt(tc,3)+" min خارج نطاق مدة العاصفة (0, 10080] — لم تُغيَّر المدة.",
+   "tc = "+fmt(tc,3)+" min is outside the storm-duration range (0, 10080] — duration left unchanged."));
+  return;
+ }
+ $("iDur").value=rounded;recalc();
+ log(tx("وُضعت مدة العاصفة = tc = "+fmt(tc,1)+" min","Storm duration set to tc = "+fmt(tc,1)+" min"));
+});
+function wireCsvFile(fileId,textId,sectionKey,header,opts){
+ $(fileId).addEventListener("change",ev=>{
+  const file=ev.target.files[0];if(!file)return;
+  if(file.size>2097152){const m=T[lang].csvBad+tx("الملف أكبر من 2MB — رُفض الاستيراد.","file larger than 2MB — import rejected.");log(m);ev.target.value="";return}
+  file.text().then(t=>{$(textId).value=t;recalc();
+   if(S[sectionKey]){log(T[lang].csvOk);return}
+   const p=parseCsvSeries(t,header,opts);
+   if(!p.ok)log(T[lang].csvBad+csvErrText(p,header.join(",")));
+   else log(tx("استُورد CSV وقُبلت بياناته، لكن القسم غير صالح لسبب آخر — راجع تحذير القسم.",
+    "CSV imported and its data accepted, but the section is invalid for another reason — see the section warning."));
+  }).catch(()=>{log(T[lang].csvBad+tx("خطأ في قراءة الملف.","file read error."))});
+  ev.target.value="";
+ });
+}
+wireCsvFile("fCsvFile","fCsv","flood",["year","peak_flow"],{minRows:5,maxRows:5000,yPositive:true,xInteger:true});
+wireCsvFile("vCsvFile","vCsv","reservoir",["period","inflow"],{minRows:3,maxRows:5000,yNonneg:true,xConsecutive:true});
+const FLOOD_DEFAULT="142, 168, 121, 205, 187, 156, 232, 174, 139, 198, 161, 214, 128, 183, 245, 152, 176, 219, 147, 191";
+const RES_DEFAULT="14, 16, 12, 9, 6, 4, 3, 3.5, 5, 8, 11, 13";
+$("fClear").addEventListener("click",()=>{$("fCsv").value="";$("fSeries").value=FLOOD_DEFAULT;recalc();log(tx("مُسح CSV الفيضان ورجعت السلسلة الافتراضية الاصطناعية الموسومة","Flood CSV cleared; labelled synthetic default series restored"))});
+$("vClear").addEventListener("click",()=>{$("vCsv").value="";$("vIn").value=RES_DEFAULT;recalc();log(tx("مُسح CSV الخزان ورجع الوارد الافتراضي الموسوم (الطلب كما هو)","Reservoir CSV cleared; labelled default inflow restored (demand unchanged)"))});
+$("fSample").addEventListener("click",()=>{
+ const vals=[142,168,121,205,187,156,232,174,139,198,161,214,128,183,245,152,176,219,147,191];
+ download("lab34-flood-sample-synthetic.csv","# LAB 34 labelled synthetic example - not real measurements\nyear,peak_flow\n"+vals.map((v,i)=>(2001+i)+","+v).join("\n")+"\n","text/csv;charset=utf-8");
+});
+$("vSample").addEventListener("click",()=>{
+ const vals=[14,16,12,9,6,4,3,3.5,5,8,11,13];
+ download("lab34-reservoir-sample-example.csv","# LAB 34 labelled educational example - not real measurements\nperiod,inflow\n"+vals.map((v,i)=>(i+1)+","+v).join("\n")+"\n","text/csv;charset=utf-8");
+});
+function updateScroll(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;$("scrollProg").style.width=(max>0?100*h.scrollTop/max:0)+"%"}
+addEventListener("scroll",updateScroll,{passive:true});
+let resizeT,lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(resizeT);resizeT=setTimeout(recalc,180)});
+/* Sabouna AI — local answers use whole-word/phrase matching only (no substring hijack) */
+const sabHistory=[];
+function sabMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;const box=$("sabMsgs");box.append(d);while(box.children.length>60)box.firstChild.remove();box.scrollTop=box.scrollHeight;return d}
+function renderQuick(){
+ const qs=lang==="ar"?["ما هذا المختبر؟","اشرح Muskingum","ما أرقامي الحالية؟","كيف أستخدم CSV؟"]:["What is this lab?","Explain Muskingum","What are my current numbers?","How do I use CSV?"];
+ const box=$("sabQuick");box.innerHTML="";
+ qs.forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.addEventListener("click",()=>askSab(q));box.append(b)});
+}
+function normQ(q){return " "+q.toLowerCase().replace(/[^\p{L}\p{N}.]+/gu," ").split(" ").map(t=>t.replace(/^\.+|\.+$/g,"")).filter(Boolean).join(" ")+" "}
+function stripAr(t){return t.replace(/^(وال|بال|فال|كال|لل|ال|و|ب|ل)(?=[\u0600-\u06FF]{2,})/,"")}
+function has(q,phrases){
+ const toks=normQ(q).trim().split(" ").filter(Boolean).map(stripAr);
+ return phrases.some(p=>{const pt=p.toLowerCase().split(" ").map(stripAr);
+  for(let i=0;i+pt.length<=toks.length;i++)if(pt.every((w,j)=>toks[i+j]===w))return true;
+  return false});
+}
+function csvAnswer(){
+ const ar=lang==="ar";
+ return ar?"CSV في قسمين: الفيضان بترويسة year,peak_flow (5 صفوف فأكثر، سنوات صحيحة متزايدة تماماً، قيم موجبة) والخزان بترويسة period,inflow (فترات صحيحة متتالية بخطوة 1 بلا فجوات أو سالب، وارد غير سالب). أسماء الترويسة متسامحة مع حالة الأحرف والمسافات وBOM، والسطور الفارغة الأخيرة تُحذف، ويُقبل سطر تعليق واحد بصيغة وسم العيّنة بالضبط في أول سطر فقط؛ عدا ذلك صارم: بلا اقتباس أو أعمدة زائدة أو سطور فارغة داخلية أو قيم غير رقمية — أي مخالفة تُرفض برسالة صريحة ولا تُصلح بصمت. أزرار العيّنة تنزّل ملفات مثال موسومة داخل الملف بسطر #، وزر المسح يرجع للسلسلة الافتراضية الموسومة.":
+  "CSV in two sections: flood with header year,peak_flow (5+ rows, strictly increasing integer years, positive values) and reservoir with header period,inflow (consecutive non-negative integer periods, step 1, no gaps, non-negative inflow). Header names are tolerant of case, spaces and BOM, trailing blank lines are stripped, and one exact sample-label comment line is accepted as the first line only; otherwise strict: no quotes, extra columns, internal blank lines or non-numeric values — any violation is rejected with an explicit message, never silently fixed. Sample buttons download example files labelled in-file with a # line, and clear returns to the labelled default series.";
+}
+function localAnswer(q){
+ const ar=lang==="ar";
+ if(has(q,["من أنت","من انت","من صنعك","من طوّرك","من طورك","من هو المطور","من المطور","who are you","who made you","who developed you","who is the developer"]))
+  return ar?"أنا صابونة AI، طوّرني المطور مرتضى. أساعدك هنا في مختبر الهيدرولوجيا LAB 34 وأجيب عن أرقامك الحالية محلياً.":"I am Sabouna AI, developed by Developer Mortada. I help you here in the LAB 34 hydrology lab and answer about your current numbers locally.";
+ if(has(q,["ما هذا المختبر","what is this lab","هذا المختبر","this lab"])&&!has(q,["أرقامي","current numbers","my numbers"]))
+  return ar?"هذا LAB 34 ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS: سبعة أقسام حقيقية — IDF/Rational/Kirpich، جريان SCS-CN، التفاف هيدروغراف الوحدة، توجيه Muskingum، تكرار فيضان Gumbel، مياه جوفية Theis/Dupuit، وتخزين Rippl. غيّر أي مدخل وتتحدث لوحة التحكم فوراً. المطور مرتضى. تعليمي فقط — ليس تصميماً هيدرولوجياً.":"This is LAB 34 in MURTAZA ENGINEERING & TECHNOLOGY LABS: seven real sections — IDF/Rational/Kirpich, SCS-CN runoff, unit-hydrograph convolution, Muskingum routing, Gumbel flood frequency, Theis/Dupuit groundwater, and Rippl storage. Change any input and the dashboard updates instantly. Developer Mortada. Educational only — not hydrologic design.";
+ if(has(q,["csv"])&&!has(q,["إكسل","excel","أفتح","افتح","open","convert","حوّل"]))
+  return csvAnswer();
+ if(has(q,["muskingum","موسكينغهام","ماسكينغهام","توجيه الفيضان","flood routing","معاملات التوجيه","routing coefficients"]))
+  return (ar?"Muskingum توجيه تخزين خطي: O=C0·I(n+1)+C1·I(n)+C2·O(n) ومجموع المعاملات 1 دائماً. الاستقرار يحتاج 2Kx≤Δt≤2K(1−x) (الحدود مشمولة، والشرط الابتدائي O0=I0) وإلا حذّر القسم صراحة. التوهين والتأخر محسوبان من الهيدروغرافين. ":"Muskingum is linear-storage routing: O=C0·I(n+1)+C1·I(n)+C2·O(n) with coefficients always summing to 1. Stability needs 2Kx≤Δt≤2K(1−x) (bounds inclusive, initial condition O0=I0), otherwise the section warns explicitly. Attenuation and lag are computed from the hydrographs. ")
+   +(S.muskingum?(ar?`أرقامك: ذروة داخلة ${fmt(S.muskingum.peakInM3s,1)} وخارجة ${fmt(S.muskingum.peakOutM3s,1)} m³/s، توهين ${pct(S.muskingum.attenuationRatio)}، تأخر ${fmt(S.muskingum.lagH,1)}h، ${S.muskingum.stable?"ضمن الاستقرار":"خارج الاستقرار — انتبه للتحذير"}.`:`Your numbers: inflow peak ${fmt(S.muskingum.peakInM3s,1)}, outflow peak ${fmt(S.muskingum.peakOutM3s,1)} m³/s, attenuation ${pct(S.muskingum.attenuationRatio)}, lag ${fmt(S.muskingum.lagH,1)}h, ${S.muskingum.stable?"within stability":"outside stability — heed the warning"}.`):"");
+ if(has(q,["idf","rational","kirpich","شدة المطر","زمن التركيز","time of concentration","rainfall intensity","معامل الجريان","runoff coefficient"]))
+  return (ar?"قسم IDF: ‏i=a/(t+b)^c بمعاملات مثال موسومة، وQ=C·i·A/360 بوحدات mm/h وha، وtc Kirpich من الطول والميل. Rational للأحواض الصغيرة ومدة≈tc. ":"IDF section: i=a/(t+b)^c with labelled example coefficients, Q=C·i·A/360 for mm/h and ha, and Kirpich tc from length and slope. Rational suits small catchments with duration≈tc. ")
+   +(S.idf?(ar?`أرقامك: tc=${fmt(S.idf.tcMin,1)}min، i=${fmt(S.idf.intensityMmH,1)}mm/h، Q=${fmt(S.idf.peakQM3s,3)}m³/s.`:`Your numbers: tc=${fmt(S.idf.tcMin,1)}min, i=${fmt(S.idf.intensityMmH,1)}mm/h, Q=${fmt(S.idf.peakQM3s,3)}m³/s.`):"");
+ if(has(q,["scs","curve number","رقم المنحنى","amc","الاستخلاص الأولي","initial abstraction","عمق الجريان","runoff depth"]))
+  return (ar?"SCS-CN: ‏S=25400/CN−254 وIa=λS وQ=(P−Ia)²/(P−Ia+S) عند P>Ia، مع تحويل AMC بعلاقات NEH. نموذج حدث واحد بلا توزيع زمني. ":"SCS-CN: S=25400/CN−254, Ia=λS, Q=(P−Ia)²/(P−Ia+S) for P>Ia, with NEH AMC conversion. A single-event model with no time distribution. ")
+   +(S.scs?(ar?`أرقامك: CN فعّال ${fmt(S.scs.cnEffective,1)}، عمق جريان ${fmt(S.scs.runoffDepthMm,2)}mm، حجم ${fmt(S.scs.runoffVolumeM3,0)}m³.`:`Your numbers: effective CN ${fmt(S.scs.cnEffective,1)}, runoff depth ${fmt(S.scs.runoffDepthMm,2)}mm, volume ${fmt(S.scs.runoffVolumeM3,0)}m³.`):"");
+ if(has(q,["unit hydrograph","هيدروغراف الوحدة","convolution","الالتفاف","مطر فائض","excess rainfall"]))
+  return (ar?"هيدروغراف الوحدة: التفاف منفصل Qn=ΣUm·P(n−m+1) مع فحص حفظ حجم وعمق وحدة ضمني يجب أن يقارب 1mm إن اتسقت UH مع المساحة. نظرية خطية ثابتة زمنياً. ":"Unit hydrograph: discrete convolution Qn=ΣUm·P(n−m+1) with a volume-conservation check and implied unit depth that should be ≈1mm if the UH matches the area. Linear, time-invariant theory. ")
+   +(S.uh?(ar?`أرقامك: ذروة ${fmt(S.uh.peakM3s,1)}m³/s عند ${fmt(S.uh.timeToPeakH,1)}h، نسبة حجم ${S.uh.volumeRatio===null?"—":fmt(S.uh.volumeRatio,3)}.`:`Your numbers: peak ${fmt(S.uh.peakM3s,1)}m³/s at ${fmt(S.uh.timeToPeakH,1)}h, volume ratio ${S.uh.volumeRatio===null?"—":fmt(S.uh.volumeRatio,3)}.`):"");
+ if(has(q,["gumbel","weibull","تكرار الفيضان","flood frequency","فترة العودة","return period","return level","مستوى العودة"]))
+  return (ar?"تكرار الفيضان: مواضع Weibull ‏T=(n+1)/m وملاءمة Gumbel بالعزوم α=s√6/π. مستويات أطول من ضعف السجل استقراء هش معلَّم في الجدول. تعليمي فقط. ":"Flood frequency: Weibull positions T=(n+1)/m and method-of-moments Gumbel α=s√6/π. Levels beyond twice the record are fragile extrapolation, flagged in the table. Educational only. ")
+   +(S.flood?(ar?`أرقامك: n=${fmt(S.flood.n,0)}، متوسط ${fmt(S.flood.mean,1)}، Q100=${fmt(S.flood.q100,1)}m³/s${S.flood.source!=="user-csv"?" (سلسلة اصطناعية موسومة)":""}.`:`Your numbers: n=${fmt(S.flood.n,0)}, mean ${fmt(S.flood.mean,1)}, Q100=${fmt(S.flood.q100,1)}m³/s${S.flood.source!=="user-csv"?" (labelled synthetic series)":""}.`):"");
+ if(has(q,["theis","dupuit","مياه جوفية","groundwater","هبوط المنسوب","drawdown","دالة البئر","well function","سعة نوعية","specific capacity","cooper jacob"]))
+  return (ar?"المياه الجوفية: هبوط Theis ‏s=Q/(4πT)·W(u) بدالة بئر دقيقة، وCooper–Jacob تقريب موسوم عند u<0.01 فقط ويُحجب (—) عند u≥0.01، وتدفق Dupuit المستقر وسعة نوعية Q/s. ":"Groundwater: Theis drawdown s=Q/(4πT)·W(u) with an exact well function, Cooper–Jacob a labelled approximation only for u<0.01 and suppressed (—) for u≥0.01, plus Dupuit steady flow and specific capacity Q/s. ")
+   +(S.groundwater?(ar?`أرقامك: s=${fmt(S.groundwater.drawdownM,3)}m، W(u)=${fmt(S.groundwater.wellFunctionW,3)}، Dupuit Q=${fmt(S.groundwater.dupuitQM3d,0)}m³/d.`:`Your numbers: s=${fmt(S.groundwater.drawdownM,3)}m, W(u)=${fmt(S.groundwater.wellFunctionW,3)}, Dupuit Q=${fmt(S.groundwater.dupuitQM3d,0)}m³/d.`):"");
+ if(has(q,["rippl","تخزين الخزان","reservoir storage","sequent peak","الذروة المتتابعة","منحنى كتلي","mass curve"]))
+  return (ar?"تخزين Rippl: ذروة متتابعة K=max(0,K+D−I) مكررة دورياً حتى الاستقرار، ومنحنى كتلي تراكمي. إن تجاوز الطلب متوسط الوارد فلا تخزين منتهٍ يكفي ويُصرَّح بذلك. ":"Rippl storage: sequent-peak K=max(0,K+D−I) cycled to convergence, with a cumulative mass curve. If demand exceeds mean inflow, no finite storage suffices — stated explicitly. ")
+   +(S.reservoir?(ar?`أرقامك: تخزين مطلوب ${fmt(S.reservoir.requiredStorage,2)}Mm³، متوسط وارد ${fmt(S.reservoir.meanInflow,2)}Mm³${S.reservoir.sustainable?"":"، الطلب يتجاوز المتوسط — غير مستدام"}.`:`Your numbers: required storage ${fmt(S.reservoir.requiredStorage,2)}Mm³, mean inflow ${fmt(S.reservoir.meanInflow,2)}Mm³${S.reservoir.sustainable?"":", demand exceeds mean — unsustainable"}.`):"");
+ if(has(q,["أرقامي","أرقام لوحتي","أرقام اللوحة","لوحة التحكم","current numbers","my numbers","dashboard numbers","current dashboard","what does the dashboard show"])&&!has(q,["يانصيب","lottery","لوتو"])){
+  const parts=[];
+  if(S.idf)parts.push("Q Rational="+fmt(S.idf.peakQM3s,3)+"m³/s, tc="+fmt(S.idf.tcMin,1)+"min");
+  if(S.scs)parts.push((ar?"جريان SCS ":"SCS runoff ")+fmt(S.scs.runoffDepthMm,2)+"mm");
+  if(S.uh)parts.push((ar?"ذروة UH ":"UH peak ")+fmt(S.uh.peakM3s,1)+"m³/s");
+  if(S.muskingum)parts.push("Muskingum "+fmt(S.muskingum.peakOutM3s,1)+"m³/s");
+  if(S.flood)parts.push("Q100="+fmt(S.flood.q100,1)+"m³/s"+(S.flood.source!=="user-csv"?(ar?" (اصطناعية موسومة)":" (labelled synthetic)"):""));
+  if(S.groundwater)parts.push((ar?"هبوط ":"drawdown ")+fmt(S.groundwater.drawdownM,3)+"m");
+  if(S.reservoir)parts.push((ar?"تخزين مطلوب ":"required storage ")+fmt(S.reservoir.requiredStorage,2)+"Mm³");
+  if(!parts.length)return ar?"لا توجد أرقام صالحة حالياً — كل الأقسام بمدخلات غير صالحة. صحّح أي قسم وسأعرض أرقامك.":"No valid numbers right now — every section has invalid inputs. Fix any section and I will show your numbers.";
+  return (ar?"أرقام لوحتك الحالية: ":"Your current dashboard numbers: ")+parts.join(" · ");
+ }
+ if(has(q,["معلومات التواصل","contact info","contact details","انستغرام المطور","انستقرام المطور","instagram المطور","developer instagram","your instagram","هاتف المطور","رقم المطور","developer phone","your phone","تواصل مع المطور","contact the developer"]))
+  return ar?"المطور مرتضى — إنستغرام @hd34، هاتف +17633422732 و+447576061496.":"Developer Mortada — Instagram @hd34, phone +17633422732 and +447576061496.";
+ if(has(q,["كيف أستخدم المختبر","كيف استخدم المختبر","طريقة استخدام المختبر","how do i use this lab","how to use this lab","how do i use the lab"]))
+  return ar?"غيّر أي مدخل في الأقسام السبعة فتتحدث النتائج واللوحة والرسوم فوراً، حرّر القوائم أرقاماً مفصولة بفواصل، والصق CSV صارماً في قسمَي الفيضان والخزان، وصدّر JSON/CSV من اللوحة. كل قسم يذكر حدود نموذجه.":"Change any input in the seven sections and results, dashboard and charts update instantly; edit lists as comma-separated numbers; paste strict CSV in the flood and reservoir sections; export JSON/CSV from the dashboard. Each section states its model limits.";
+ return null;
+}
+let sabBusy=false;
+async function askSab(q){
+ if(!q.trim()||sabBusy)return;
+ sabStarted=true;sabMsg(q,"user");const priorHistory=sabHistory.slice(-10);sabHistory.push({role:"user",content:q});while(sabHistory.length>40)sabHistory.shift();
+ const local=localAnswer(q);
+ if(local){sabMsg(local,"bot");sabHistory.push({role:"assistant",content:local});return}
+ const thinking=sabMsg(T[lang].thinking,"bot");
+ sabBusy=true;let timer=null;
+ try{
+  const ctrl=new AbortController();timer=setTimeout(()=>ctrl.abort(),25000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"LAB 34 Hydrology & Water Resources Engineering Lab",lang:lang,history:priorHistory})});
+  const data=await res.json().catch(()=>({}));
+  clearTimeout(timer);timer=null;
+  let reply;
+  if(res.ok&&typeof data.reply==="string"&&data.reply.trim())reply=data.reply;
+  else if(typeof data.error==="string"&&data.error.trim())reply=(lang==="ar"?"خطأ من خادم صابونة: ":"Sabouna server error: ")+data.error;
+  else reply=T[lang].unavail;
+  thinking.textContent=reply;sabHistory.push({role:"assistant",content:reply});
+ }catch(e){thinking.textContent=T[lang].unavail}
+ finally{if(timer)clearTimeout(timer);sabBusy=false}
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+$("sabBtn").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=!p.classList.contains("open");
+ p.classList.toggle("open",open);$("sabBtn").setAttribute("aria-expanded",String(open));
+ if(open&&!$("sabMsgs").children.length)sabMsg(T[lang].hello,"bot");
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";askSab(v)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()}});
+function moveEyes(x,y){
+ const r=$("sabBtn").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,m=Math.min(4,d/40);
+ document.querySelectorAll(".pupil").forEach(p=>p.style.transform="translate("+(dx/d*m)+"px,"+(dy/d*m)+"px)");
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+ addEventListener("pointerdown",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+ addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+ addEventListener("touchstart",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+}
+/* MORTADA ANIMATION SYSTEM v2 hero: rain over a watershed, flowing river, reservoir, hydrograph trace */
+(function(){
+ const cv=$("heroCanvas"),g=cv.getContext("2d");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W=0,H=0,t0=performance.now(),running=false;
+ function size(){const dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);if(reduced)frame(performance.now())}
+ addEventListener("resize",size);
+ const drops=[];for(let i=0;i<70;i++)drops.push({x:Math.random(),y:Math.random(),v:0.25+Math.random()*0.45,l:8+Math.random()*12});
+ function frame(now){
+  const t=(now-t0)/1000;g.clearRect(0,0,W,H);
+  const grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,"rgba(52,211,153,.14)");grad.addColorStop(.5,"rgba(125,211,252,.12)");grad.addColorStop(1,"rgba(192,132,252,.16)");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  /* rain */
+  g.strokeStyle="rgba(125,211,252,.55)";g.lineWidth=1.6;g.beginPath();
+  drops.forEach(d=>{const x=d.x*W,y=((d.y+t*d.v)%1)*H*0.62;g.moveTo(x,y);g.lineTo(x-3,y+d.l)});
+  g.stroke();
+  /* watershed hills */
+  const gy=H*0.78;
+  [["rgba(52,211,153,.20)",0.30,0.10],["rgba(125,211,252,.18)",0.55,0.16]].forEach(function(layer,li){
+   g.fillStyle=layer[0];g.beginPath();g.moveTo(0,gy);
+   for(let x=0;x<=W;x+=14){const y=gy-H*layer[2]*(0.6+0.4*Math.sin(x*0.008+li*2.1))-H*0.06*Math.exp(-Math.pow((x/W-layer[1])*3,2));g.lineTo(x,y)}
+   g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();
+  });
+  /* river with travelling waves */
+  g.strokeStyle="#38bdf8";g.lineWidth=5;g.lineCap="round";g.beginPath();
+  for(let x=0;x<=W;x+=6){const y=gy+H*0.07+Math.sin(x*0.02-t*3.2)*4+Math.sin(x*0.005+t)*3;x?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();
+  g.strokeStyle="rgba(167,243,208,.9)";g.lineWidth=2;g.beginPath();
+  for(let x=0;x<=W;x+=6){const y=gy+H*0.07+Math.sin(x*0.02-t*3.2+0.9)*4;x?g.lineTo(x,y):g.moveTo(x,y)}
+  g.stroke();
+  /* dam + reservoir right */
+  const dx=W*0.80,dw=W*0.045;
+  g.fillStyle="rgba(192,132,252,.35)";g.strokeStyle="#c084fc";g.lineWidth=2;
+  g.beginPath();g.moveTo(dx,gy-H*0.30);g.lineTo(dx+dw,gy-H*0.30);g.lineTo(dx+dw*1.5,gy+H*0.08);g.lineTo(dx-dw*0.5,gy+H*0.08);g.closePath();g.fill();g.stroke();
+  const lvl=gy-H*0.20+Math.sin(t*0.7)*3;
+  g.fillStyle="rgba(56,189,248,.45)";g.fillRect(dx+dw,W*0,0,0);
+  g.beginPath();g.moveTo(dx+dw,lvl);
+  for(let x=dx+dw;x<=W;x+=8)g.lineTo(x,lvl+Math.sin(x*0.05-t*4)*2.2);
+  g.lineTo(W,gy+H*0.08);g.lineTo(dx+dw,gy+H*0.08);g.closePath();g.fill();
+  /* hydrograph trace top */
+  g.strokeStyle="rgba(52,211,153,.95)";g.lineWidth=2.6;g.beginPath();
+  for(let x=0;x<=W;x+=4){
+   const u=x/W,env=Math.exp(-Math.pow((u-0.42)*3.2,2));
+   const y=H*0.30-H*0.17*env+Math.sin(x*0.05-t*6)*1.6*env;
+   x?g.lineTo(x,y):g.moveTo(x,y);
+  }
+  g.stroke();
+  const px=W*((t*0.11)%1),pu=px/W,penv=Math.exp(-Math.pow((pu-0.42)*3.2,2));
+  g.fillStyle="#fbbf24";g.beginPath();g.arc(px,H*0.30-H*0.17*penv,5,0,7);g.fill();
+  g.strokeStyle="#fff";g.lineWidth=1.6;g.stroke();
+  /* orbit ring */
+  g.strokeStyle="rgba(192,132,252,.4)";g.lineWidth=2;g.beginPath();
+  g.ellipse(W/2,H*0.36,W*0.36,H*0.26,t*0.18,0,7);g.stroke();
+  if(!reduced&&!document.hidden){requestAnimationFrame(frame)}else{running=false}
+ }
+ function start(){if(running)return;running=true;requestAnimationFrame(frame)}
+ size();start();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced)start()});
+})();
+applyLang("ar");updateScroll();
+log(T.ar.ready);
+</script>
+</body>
+</html>
